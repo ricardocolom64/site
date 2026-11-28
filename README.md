@@ -2,6 +2,8 @@
 
 My website showcasing projects and work experience.
 
+![Landing on ricardocolom.com: the ./ricardocolom.com prompt types itself out, then the page fades in](docs/landing.gif)
+
 ## Tech Stack
 
 - **Framework**: [TanStack Start](https://tanstack.com/start) (React 19, TypeScript)
@@ -65,10 +67,23 @@ The [workflow](.github/workflows/deploy.yml) typechecks and builds the site, upl
 
 ### Rolling back
 
-Point `current` back at an earlier release on the server:
+In GitHub, open **Actions -> Roll back VPS -> Run workflow**. The [rollback workflow](.github/workflows/rollback.yml) switches `current` to an earlier release; nothing is rebuilt, so it takes seconds.
+
+- Leave **release** empty to go back one release. Running it again goes back one more.
+- Or enter a release folder name (e.g. `20261128210252-6700ad7`) to switch to that one. If the name doesn't exist, the run fails and lists the available releases.
+
+It only switches to releases of this site; older, non-static releases are refused. It shares the deploy workflow's queue, so the two never run at once. The next deploy rolls forward again.
+
+To roll back by hand instead, on the server:
 
 ```bash
 cd /var/www/vhosts/site
 ls -1t releases/                                # newest first
 ln -sfn "$PWD/releases/<release>" current.next && mv -Tf current.next current
 ```
+
+## Preview
+
+Landing on [ricardocolom.com](https://ricardocolom.com):
+
+![Landing on ricardocolom.com: the ./ricardocolom.com prompt types itself out, then the page fades in](docs/landing.gif)
