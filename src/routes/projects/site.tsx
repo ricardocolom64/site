@@ -24,20 +24,33 @@ function Site() {
                 <img src={melee_boxart} alt="site-logo" className="min-w-0 flex-1 sm:flex-none object-contain" />
                 <img src={melee_menu} alt="site-logo" className="min-w-0 flex-1 sm:flex-none object-contain" />
             </div>
-            <p>I opted out of just hostng the site on a "hands-off" platform like Vercel or Netlify because I wanted to have full control over the deployment process.</p>
-            <p>This site is hosted on an <b>Ubuntu VPS</b>, complete with:
+            <p>I opted out of just hosting the site on a "hands-off" platform like Vercel or Netlify because I wanted to have full control over the deployment process.</p>
+            <p>
+                On the application side, this site is built with <b>TanStack Start</b>, <b>React (TypeScript)</b>, and <b>Tailwind CSS</b>. Every page is
+                prerendered to static HTML at build time, so the server only has to serve files.
+            </p>
+            <div>
+                It's hosted on an <b>Ubuntu VPS</b>, complete with:
                 <ul className="list-disc pl-4 ml-4 mt-2">
-                    <li>Unattended updates</li>
-                    <li>HTTP to HTTPS redirection</li>
-                    <li>Automatic TLS certificate issuance and renewal</li>
+                    <li>Unattended security updates</li>
                     <li>SSH hardening</li>
                     <li>Firewall rules</li>
-                    <li>Deployment through GitHub Actions</li>
+                    <li>HTTP to HTTPS redirection</li>
+                    <li>Automatic TLS certificate issuance and renewal</li>
+                    <li>Deployment through GitHub Actions, with instant rollbacks</li>
                 </ul>
-            </p>
-            <p>On the application site, this site is built with <b>TanStack Start</b>, <b>React (TypeScript)</b>, and <b>Tailwind CSS</b>.</p>
+            </div>
             <p>
-                On the server side, I use <b>Caddy</b> as the webserver. It serves the application itself, handles the HTTP to HTTPS redirection, and issues TLS certificates via ACME.
+                The server is defined as code. <b>OpenTofu</b> tracks the VPS itself at Hostinger, and an <b>Ansible</b> playbook configures everything
+                running on it, from the firewall to the webserver. Both live in version control, so the whole setup is reviewable and reproducible.
+            </p>
+            <p>
+                On the server, I use <b>Caddy</b> as the webserver. It serves the site, handles the HTTP to HTTPS redirection, and issues TLS certificates
+                via ACME.
+            </p>
+            <p>
+                Deploys are run from <b>GitHub Actions</b>: the workflow typechecks and builds the site, uploads it to the server as a new release, then
+                switches over to it in one step. Rolling back is just pointing back to the previous release.
             </p>
             <a
                 href="https://github.com/ricardocolom64/site" target="_blank" rel="noopener noreferrer"
