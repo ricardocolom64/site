@@ -72,3 +72,9 @@ cd /var/www/vhosts/site
 ls -1t releases/                                # newest first
 ln -sfn "$PWD/releases/<release>" current.next && mv -Tf current.next current
 ```
+
+## Preview
+
+Landing on [ricardocolom.com](https://ricardocolom.com):
+
+![Landing on ricardocolom.com: the ./ricardocolom.com prompt types itself out, then the page fades in](docs/landing.gif)
