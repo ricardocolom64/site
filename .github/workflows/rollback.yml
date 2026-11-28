@@ -1,0 +1,69 @@
+name: Roll back VPS
+
+# Run from the Actions tab. Leave "release" empty to go back one release.
+on:
+  workflow_dispatch:
+    inputs:
+      release:
+        description: "Release folder to switch to (empty = the one before current)"
+        required: false
+        default: ""
+
+# Shared with the deploy workflow, so a deploy and a rollback never overlap.
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  rollback:
+    runs-on: ubuntu-latest
+
+    env:
+      SITE_DIR: /var/www/vhosts/site
+
+    steps:
+    - name: Setup SSH key
+      env:
+        KNOWN_HOSTS: ${{ secrets.SERVER_KNOWN_HOSTS }}
+      run: |
+        if [ -z "$KNOWN_HOSTS" ]; then
+          echo "::error::The SERVER_KNOWN_HOSTS secret is not set."
+          exit 1
+        fi
+        mkdir -p ~/.ssh
+        echo "${{ secrets.SERVER_SSH_KEY }}" > ~/.ssh/id_ed25519
+        chmod 600 ~/.ssh/id_ed25519
+        echo "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+
+    - name: Switch current to the earlier release
+      env:
+        TARGET: ${{ secrets.SERVER_USER }}@${{ secrets.SERVER_HOST }}
+        RELEASE: ${{ inputs.release }}
+      run: |
+        ssh "$TARGET" bash -s -- "$SITE_DIR" "$RELEASE" <<'EOF'
+        set -euo pipefail
+        site_dir="$1" wanted="$2"
+        cd "$site_dir/releases"
+
+        current="$(basename "$(readlink -f "$site_dir/current")")"
+        if [ -n "$wanted" ]; then
+          target="$wanted"
+        else
+          # By upload time, newest first; take the one right after current.
+          # (Names don't sort reliably: old Laravel releases are plain numbers.)
+          target="$(ls -1t | grep -A1 -Fx "$current" | tail -n +2)"
+        fi
+
+        # Refuse anything that isn't a static-site release, e.g. an old Laravel one.
+        if [ -z "$target" ] || [ ! -f "$target/index.html" ]; then
+          echo "::error::No release to roll back to (current: $current, requested: ${wanted:-previous})."
+          echo "Available releases, newest first:"
+          ls -1t
+          exit 1
+        fi
+
+        # Swap the symlink atomically so the site is never missing.
+        ln -sfn "$site_dir/releases/$target" "$site_dir/current.next"
+        mv -Tf "$site_dir/current.next" "$site_dir/current"
+        echo "Rolled back: $current -> $target"
+        EOF
