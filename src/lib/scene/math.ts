@@ -2,8 +2,8 @@
 // so DOM planes and canvas drawings agree by construction. Browser-only: call from
 // effects or animation frames, never during prerender.
 
-import { CAMERA } from '@/lib/scene/depths';
 import type { Pose, View } from '@/lib/scene/pose';
+import { CAMERA } from '@/lib/scene/tokens';
 
 export interface Point {
     x: number;

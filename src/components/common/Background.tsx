@@ -2,8 +2,8 @@ import { useEffect, useRef } from 'react';
 
 import gridSvg from '@/assets/cylindrical-grid.svg';
 import { animateBackground, GRID_OVERSCAN } from '@/lib/background';
-import { DEPTH } from '@/lib/scene/depths';
 import { Plane } from '@/lib/scene/react';
+import { DEPTH } from '@/lib/scene/tokens';
 
 export default function Background() {
     const auroraRef = useRef<HTMLDivElement>(null);

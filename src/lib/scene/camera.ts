@@ -1,8 +1,8 @@
 // The scene's camera: its current angles, and the drag control that moves them.
 // It never touches the scene's elements; whatever renders the scene subscribes.
 
-import { CAMERA } from '@/lib/scene/depths';
 import { isRest, REST, type View } from '@/lib/scene/pose';
+import { CAMERA } from '@/lib/scene/tokens';
 
 type Listener = (view: View) => void;
 

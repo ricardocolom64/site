@@ -3,8 +3,8 @@ import { PropsWithChildren, useEffect, useState } from "react";
 
 import Background from '@/components/common/Background';
 import TypeWriter from "@/components/home/TypeWriter";
-import { DEPTH } from '@/lib/scene/depths';
 import { Plane, Scene } from '@/lib/scene/react';
+import { DEPTH } from '@/lib/scene/tokens';
 
 interface WindowProps {
     hideHeader?: boolean;

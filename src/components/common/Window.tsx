@@ -1,7 +1,7 @@
 import { PropsWithChildren } from 'react';
 
-import { DEPTH } from '@/lib/scene/depths';
 import { Plane } from '@/lib/scene/react';
+import { DEPTH } from '@/lib/scene/tokens';
 
 interface WindowProps {
     name: string;
