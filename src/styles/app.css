@@ -8,6 +8,8 @@
     --font-code: 'Geist Mono', ui-monospace, SFMono-Regular, 'Courier New', monospace;
     --font-folk: 'Folk Pro', 'Geist', ui-sans-serif, system-ui, sans-serif;
 
+    --drop-shadow-glow: 0 0 4px rgb(0 0 0 / 0.5);
+
     --color-dark: #0a0a0a;
     --color-dark-text: #ededed;
 
