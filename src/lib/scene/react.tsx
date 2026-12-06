@@ -19,12 +19,12 @@ export function Scene({ children }: PropsWithChildren) {
     return children;
 }
 
-type PlaneProps = PropsWithChildren<{ pose: Pose; as?: 'div' | 'main' } & HTMLAttributes<HTMLElement>>;
+type PlaneProps = PropsWithChildren<{ pose: Pose; as?: 'div' | 'main'; parallax?: boolean } & HTMLAttributes<HTMLElement>>;
 
-/** An element placed in the scene at `pose`. Planes inside it are nested in it. */
-export function Plane({ pose, as: Tag = 'div', children, ...props }: PlaneProps) {
+/** An element placed in the scene at `pose`. Planes inside it are nested in it; `parallax` makes a fixed plane drift with scroll. */
+export function Plane({ pose, as: Tag = 'div', parallax, children, ...props }: PlaneProps) {
     const parent = useContext(ParentPlane);
-    const [node] = useState<PlaneNode>(() => ({ pose, parent }));
+    const [node] = useState<PlaneNode>(() => ({ pose, parent, parallax }));
     const ref = useRef<HTMLDivElement>(null);
     const { z, tiltX, tiltY, roll } = pose;
 

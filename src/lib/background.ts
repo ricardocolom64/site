@@ -3,10 +3,9 @@
 // Reduced motion: one still frame, no parallax.
 
 import { camera } from '@/lib/scene/camera';
-import { DEPTH, depthFor, parallaxFor } from '@/lib/scene/depths';
 import { liftedProjector } from '@/lib/scene/math';
 import type { Pose } from '@/lib/scene/pose';
-import { addPlane } from '@/lib/scene/scene';
+import { addPlane, parallaxOffset } from '@/lib/scene/scene';
 
 const TRAIL = 1.6; // trail length, radians
 const SEG = 7; // trail segments
@@ -68,11 +67,11 @@ interface Ray {
     duration: number; // s
     delay: number; // s
     reach: number; // share of width
-    depth: number; // px moved per px scrolled
+    z: number; // depth, px
 }
 
 const RAYS: Ray[] = [
-    { y: 0.62, angle: -0.3, len: 0.75, width: 120, colour: '#00b377', alpha: 0.176, strands: 6, duration: 44.8, delay: 0, reach: 0.7, depth: 0.045 },
+    { y: 0.62, angle: -0.3, len: 0.75, width: 120, colour: '#00b377', alpha: 0.176, strands: 6, duration: 44.8, delay: 0, reach: 0.7, z: -210 },
     {
         y: 0.95,
         angle: -0.15,
@@ -84,7 +83,7 @@ const RAYS: Ray[] = [
         duration: 53.2,
         delay: 9.8,
         reach: 0.62,
-        depth: 0.05,
+        z: -200,
     },
     {
         y: 0.72,
@@ -97,7 +96,7 @@ const RAYS: Ray[] = [
         duration: 58.8,
         delay: 16.8,
         reach: 0.66,
-        depth: 0.04,
+        z: -220,
     },
     {
         y: 0.6,
@@ -110,18 +109,22 @@ const RAYS: Ray[] = [
         duration: 25.2,
         delay: 3.5,
         reach: 0.66,
-        depth: 0.08,
+        z: -140,
     },
-    { y: 0.7, angle: -0.18, len: 0.45, width: 24, colour: '#5affd0', alpha: 0.208, strands: 2, duration: 22.4, delay: 7, reach: 0.58, depth: 0.1 },
-    { y: 1, angle: -0.12, len: 0.6, width: 38, colour: '#00ff9e', alpha: 0.224, strands: 3, duration: 30.8, delay: 1.4, reach: 0.52, depth: 0.07 },
-    { y: 0.4, angle: -0.35, len: 0.5, width: 26, colour: '#7dffcf', alpha: 0.184, strands: 2, duration: 33.6, delay: 4, reach: 0.58, depth: 0.12 },
-    { y: 0.85, angle: -0.2, len: 0.4, width: 20, colour: '#9dffd9', alpha: 0.176, strands: 2, duration: 28, delay: 5.6, reach: 0.5, depth: 0.09 },
+    { y: 0.7, angle: -0.18, len: 0.45, width: 24, colour: '#5affd0', alpha: 0.208, strands: 2, duration: 22.4, delay: 7, reach: 0.58, z: -100 },
+    { y: 1, angle: -0.12, len: 0.6, width: 38, colour: '#00ff9e', alpha: 0.224, strands: 3, duration: 30.8, delay: 1.4, reach: 0.52, z: -160 },
+    { y: 0.4, angle: -0.35, len: 0.5, width: 26, colour: '#7dffcf', alpha: 0.184, strands: 2, duration: 33.6, delay: 4, reach: 0.58, z: -60 },
+    { y: 0.85, angle: -0.2, len: 0.4, width: 20, colour: '#9dffd9', alpha: 0.176, strands: 2, duration: 28, delay: 5.6, reach: 0.5, z: -120 },
 ];
 
-const GRID_DEPTH = parallaxFor(DEPTH.grid);
 const SPARK_ALPHA = 0.48;
 const HEAD_ALPHA = 0.85;
-export const GRID_SCALE = 1.2; // overscan, so the grid's edges stay hidden when the camera turns
+/**
+ * How much the grid is scaled up so its edges stay under the vignette's dark rim when the
+ * camera turns to its limits. Tuned by eye: covering the bare viewport would take about 1.5×,
+ * which would visibly enlarge the grid.
+ */
+export const GRID_OVERSCAN = 1.2;
 
 function makeGlowSprite() {
     const glow = document.createElement('canvas');
@@ -193,13 +196,12 @@ function drawRay(canvas: HTMLCanvasElement, ray: Ray, W: number) {
 }
 
 export interface BackgroundLayers {
-    grid: HTMLElement;
     aurora: HTMLElement;
     lines: HTMLCanvasElement;
 }
 
 /** Returns a cleanup function. */
-export function animateBackground({ grid, aurora, lines }: BackgroundLayers): () => void {
+export function animateBackground({ aurora, lines }: BackgroundLayers): () => void {
     const lc = lines.getContext('2d');
     if (!lc) return () => {};
 
@@ -210,7 +212,7 @@ export function animateBackground({ grid, aurora, lines }: BackgroundLayers): ()
     const rays = RAYS.map((ray) => {
         const layer = document.createElement('div');
         layer.className = 'absolute inset-0';
-        removePlanes.push(addPlane({ el: layer, pose: { z: depthFor(ray.depth) } }));
+        removePlanes.push(addPlane({ el: layer, pose: { z: ray.z }, parallax: true }));
         const canvas = document.createElement('canvas');
         canvas.className = 'absolute top-0 left-0 origin-left will-change-transform';
         layer.append(canvas);
@@ -224,8 +226,7 @@ export function animateBackground({ grid, aurora, lines }: BackgroundLayers): ()
         R = 0,
         cx = 0,
         cy = 0,
-        dpr = 1,
-        scroll = 0;
+        dpr = 1;
 
     const launchRays = () => {
         flights.forEach((f) => f.cancel());
@@ -276,21 +277,6 @@ export function animateBackground({ grid, aurora, lines }: BackgroundLayers): ()
         launchRays();
     };
 
-    let queued = false;
-    const parallax = () => {
-        queued = false;
-        scroll = window.scrollY;
-        grid.style.transform = `translate3d(0,${-scroll * GRID_DEPTH}px,0) scale(${GRID_SCALE})`;
-        // `translate` composes with the animated `transform`.
-        RAYS.forEach((ray, i) => (rays[i].style.translate = `0 ${-scroll * ray.depth}px`));
-    };
-    const onScroll = () => {
-        if (!queued) {
-            queued = true;
-            requestAnimationFrame(parallax);
-        }
-    };
-
     let resizeQueued = false;
     const onResize = () => {
         if (!resizeQueued) {
@@ -310,7 +296,7 @@ export function animateBackground({ grid, aurora, lines }: BackgroundLayers): ()
         for (const l of LOOPS) {
             const r = l.radius * R,
                 x0 = cx + (l.ox ?? 0) * W,
-                y0 = cy + (l.oy ?? 0) * H - scroll * parallaxFor(l.pose.z);
+                y0 = cy + (l.oy ?? 0) * H + parallaxOffset(l.pose.z);
             const pose = { ...l.pose, roll: (l.pose.roll ?? 0) + SWAY * Math.sin(t * SWAY_RATE + l.phase) };
             const project = liftedProjector(pose, camera.view, { x: W / 2, y: H / 2 }, { x: x0, y: y0 });
             const at = (a: number) => project(x0 + r * Math.cos(a), y0 + r * Math.sin(a));
@@ -375,9 +361,7 @@ export function animateBackground({ grid, aurora, lines }: BackgroundLayers): ()
         };
     }
 
-    parallax();
     window.addEventListener('resize', onResize);
-    window.addEventListener('scroll', onScroll, { passive: true });
 
     const t0 = performance.now();
     let last = 0,
@@ -394,7 +378,6 @@ export function animateBackground({ grid, aurora, lines }: BackgroundLayers): ()
     return () => {
         cancelAnimationFrame(raf);
         window.removeEventListener('resize', onResize);
-        window.removeEventListener('scroll', onScroll);
         stopRays();
     };
 }
