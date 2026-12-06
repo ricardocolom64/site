@@ -4,8 +4,13 @@
 // A top-level plane turns in 3D about the viewport's centre. A plane nested in another
 // can't: browsers flatten nested 3D onto the parent, so it shifts in 2D to where its own
 // depth would put it instead (one level of nesting is exact).
+//
+// Planes fixed to the viewport (the background) can opt into scroll parallax: the scene
+// drifts them by `parallaxFor(z)` through CSS `translate`, which composes with the camera's
+// `transform`. Off under reduced motion.
 
 import { camera } from '@/lib/scene/camera';
+import { parallaxFor } from '@/lib/scene/depths';
 import { nestedShift, poseCss, worldMatrix, type Point } from '@/lib/scene/math';
 import { isRest, type Pose, type View } from '@/lib/scene/pose';
 
@@ -13,6 +18,8 @@ export interface PlaneNode {
     el?: HTMLElement;
     pose: Pose;
     parent?: PlaneNode;
+    /** Fixed to the viewport, so it drifts with scroll by its depth. */
+    parallax?: boolean;
     /** The element's box at rest, in viewport px. */
     rest?: DOMRect;
 }
@@ -20,16 +27,29 @@ export interface PlaneNode {
 const nodes = new Set<PlaneNode>();
 let stale = true; // rests need measuring: on start, scroll, resize, or a new plane
 let moving = false;
+let drifting = false; // scroll parallax is on (not under reduced motion)
+let scrollY = 0;
 
 /** Adds a plane to the scene; returns a function that removes it. */
 export function addPlane(node: PlaneNode): () => void {
     nodes.add(node);
     stale = true;
+    drift(node);
     if (moving) render(camera.view);
     return () => {
         nodes.delete(node);
         clear(node);
+        if (node.el) node.el.style.translate = '';
     };
+}
+
+/** How far something fixed to the viewport at depth `z` has drifted with scroll, in px. */
+export function parallaxOffset(z: number): number {
+    return drifting ? -scrollY * parallaxFor(z) : 0;
+}
+
+function drift({ el, pose, parallax }: PlaneNode) {
+    if (el && parallax) el.style.translate = `0 ${parallaxOffset(pose.z)}px`;
 }
 
 const centre = (): Point => ({ x: innerWidth / 2, y: innerHeight / 2 });
@@ -70,17 +90,31 @@ function render(view: View) {
     }
 }
 
-/** Starts rendering the scene from the camera; returns a cleanup function. */
+/** Starts rendering the scene from the camera and scroll; returns a cleanup function. */
 export function startScene(): () => void {
-    const markStale = () => (stale = true);
+    drifting = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let queued = false;
+    const onScroll = () => {
+        stale = true;
+        if (queued || !drifting) return;
+        queued = true;
+        requestAnimationFrame(() => {
+            queued = false;
+            scrollY = window.scrollY;
+            nodes.forEach(drift);
+        });
+    };
+    const onResize = () => (stale = true);
     const unsubscribe = camera.subscribe(render);
-    window.addEventListener('scroll', markStale, { passive: true });
-    window.addEventListener('resize', markStale);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onResize);
+    scrollY = window.scrollY;
+    nodes.forEach(drift);
     return () => {
         unsubscribe();
-        window.removeEventListener('scroll', markStale);
-        window.removeEventListener('resize', markStale);
-        moving = false;
+        window.removeEventListener('scroll', onScroll);
+        window.removeEventListener('resize', onResize);
+        moving = drifting = false;
         nodes.forEach(clear);
     };
 }
