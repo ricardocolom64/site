@@ -1,7 +1,9 @@
-import { PropsWithChildren } from 'react';
+import { PropsWithChildren, ReactNode } from 'react';
 
 interface WindowProps {
     name: string;
+    /** A short line in a box sitting on the window's bottom edge, like the description bar in Melee's menus. */
+    caption?: ReactNode;
 }
 
 const LINE = 'absolute bg-neo';
@@ -10,15 +12,20 @@ const BORDER = 'absolute border-neo';
 // 2.6px wide so the stripe measures ~2px across the slant.
 const DIAGONAL = 'absolute h-[26px] w-[2.6px] bg-neo origin-bottom-left -skew-x-[39.3deg]';
 
-export default function Window({ name, children }: PropsWithChildren<WindowProps>) {
+export default function Window({ name, caption, children }: PropsWithChildren<WindowProps>) {
     return (
-        <div className="sm:min-w-93 h-full flex flex-col flex-1">
+        <div className={`sm:min-w-93 h-full flex flex-col flex-1 ${caption ? 'mb-6' : ''}`}>
             <div className="relative w-full pt-[34px] px-2.5 pb-2.5">
                 <div className="relative flex flex-col justify-center items-center w-full">
                     <div className="absolute inset-0 -z-5 bg-dark/50 mask-t-from-95%" />
                     {children}
                 </div>
                 <WindowFrame name={name} />
+                {caption && (
+                    <div className="absolute bottom-0.5 left-1/2 z-10 w-max max-w-[calc(100%-40px)] -translate-x-1/2 translate-y-1/2 rounded-lg border-2 border-neutral-500 bg-dark/92 px-4 py-1.5 text-center font-folk text-sm text-dark-text shadow-[0_0_0_4px_rgb(10_10_10/0.6),0_0_16px_rgb(0_255_158/0.12)] lg:px-8.5 lg:py-2 lg:text-lg lg:whitespace-nowrap">
+                        {caption}
+                    </div>
+                )}
             </div>
         </div>
     );
