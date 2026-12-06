@@ -1,52 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="26" height="32" viewBox="0 0 26 32">
-  <defs>
-    <path id="hand" d="M4.4 0.4 C5.8 0.2 6.8 0.9 7.4 2 L11.2 8.6 C11.8 7.6 13 7.2 14.2 7.6 C15.2 7.9 15.8 8.6 16.1 9.3 C17 8.7 18.4 8.8 19.3 9.6 C19.9 10.1 20.2 10.8 20.3 11.4 C21.4 11.2 22.6 11.9 23 13 C23.6 14.6 23.8 17 23.6 19 C25 19.8 26 21.6 25.8 23.6 C25.6 26.4 24 29.2 21.4 30.8 C19 32.2 15 32.2 13 31 C11.6 30.2 10.9 28.8 11.2 27.6 C8.6 26.4 6 24.2 4.6 21.6 C3.6 19.8 3 17.6 3.2 15.6 C3.4 14 4.2 12.9 5.4 12.4 C6 12.2 6.5 12.1 6.9 12 L3.2 2.8 C2.9 1.4 3.4 0.5 4.4 0.4 Z"/>
-    <path id="cuff" d="M11.2 27.6 C14 26.8 19 24 23.6 19 C25 19.8 26 21.6 25.8 23.6 C25.6 26.4 24 29.2 21.4 30.8 C19 32.2 15 32.2 13 31 C11.6 30.2 10.9 28.8 11.2 27.6 Z"/>
-    <clipPath id="clip"><use href="#hand"/></clipPath>
-    <radialGradient id="palm" gradientUnits="userSpaceOnUse" cx="9" cy="10" r="18.5">
-      <stop offset="0" stop-color="#ffffff"/>
-      <stop offset="0.35" stop-color="#f3f3f3"/>
-      <stop offset="0.62" stop-color="#c4c4c4"/>
-      <stop offset="0.85" stop-color="#747474"/>
-      <stop offset="1" stop-color="#3a3a3a"/>
-    </radialGradient>
-    <linearGradient id="wrist" gradientUnits="userSpaceOnUse" x1="14" y1="19.5" x2="16.4" y2="25">
-      <stop offset="0" stop-color="#2e2e2e" stop-opacity="0"/>
-      <stop offset="1" stop-color="#2e2e2e" stop-opacity="0.75"/>
-    </linearGradient>
-    <linearGradient id="roll" gradientUnits="userSpaceOnUse" x1="17" y1="24.4" x2="20.6" y2="30.6">
-      <stop offset="0" stop-color="#3c3c3c"/>
-      <stop offset="0.18" stop-color="#9a9a9a"/>
-      <stop offset="0.4" stop-color="#eeeeee"/>
-      <stop offset="0.6" stop-color="#ffffff"/>
-      <stop offset="0.85" stop-color="#a8a8a8"/>
-      <stop offset="1" stop-color="#5a5a5a"/>
-    </linearGradient>
-    <radialGradient id="bulge" gradientUnits="userSpaceOnUse" cx="22.4" cy="25.6" r="4.6">
-      <stop offset="0" stop-color="#ffffff" stop-opacity="0.85"/>
-      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
-    </radialGradient>
-  </defs>
-
-  <g clip-path="url(#clip)">
-    <rect width="26" height="32" fill="url(#palm)"/>
-    <g stroke="#ffffff" stroke-linecap="round" fill="none">
-      <path d="M5.4 2 L9.2 9.4" stroke-width="2.6" opacity="0.3"/>
-      <path d="M5.4 2 L9.2 9.4" stroke-width="1.4" opacity="0.4"/>
-    </g>
-    <rect width="26" height="32" fill="url(#wrist)"/>
-    <use href="#cuff" fill="url(#roll)"/>
-    <use href="#cuff" fill="url(#bulge)"/>
-  </g>
-  <use href="#hand" fill="none" stroke="#2b2b2b" stroke-width="0.4" stroke-linejoin="round"/>
-
-  <g fill="none" stroke="#575757" stroke-width="0.45" stroke-linecap="round">
-    <path d="M6.9 12 C6.5 13.4 6.5 14.8 7 16.2"/>
-    <path d="M16.1 9.3 C15.8 10 15.6 10.6 15.6 11.2"/>
-    <path d="M20.3 11.4 C20 12 19.9 12.6 19.9 13.2"/>
-    <path d="M15.4 17.4 C14.8 18.6 14.4 19.8 14.4 21.2"/>
-    <path d="M18 17.2 C17.4 18.4 17 19.6 17 21"/>
-    <path d="M20.6 17.4 C20.1 18.4 19.8 19.4 19.8 20.6"/>
-    <path d="M11.2 27.6 C14 26.8 19 24 23.6 19" stroke="#262626" stroke-width="0.6"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="28" height="32" viewBox="-6 -6 295 331">
+  <path transform="matrix(0.025 0 0 -0.025 0 319)" d="M537 12746 c-3 -7 -52 -37 -109 -66 -191 -98 -277 -167 -339 -270 -22 -37 -51 -77 -64 -90 -43 -40 -38 -407 5 -457 17 -18 43 -60 59 -91 57 -113 150 -239 272 -370 239 -258 278 -304 355 -420 81 -123 108 -159 240 -312 101 -118 2087 -2675 2150 -2768 158 -235 197 -663 60 -662 -50 1 -61 10 -384 330 -278 276 -418 399 -612 541 -599 437 -1331 475 -1721 89 -371 -367 -158 -962 471 -1315 262 -147 314 -190 461 -375 42 -52 115 -138 164 -190 107 -117 322 -434 405 -600 33 -65 88 -165 123 -222 35 -57 102 -171 150 -254 109 -192 353 -560 453 -684 42 -52 127 -162 189 -245 112 -149 169 -209 360 -381 54 -49 160 -147 235 -219 74 -71 169 -154 210 -184 120 -87 189 -140 287 -222 50 -43 131 -104 180 -137 48 -33 137 -98 196 -145 59 -46 142 -104 184 -128 41 -24 142 -87 224 -139 81 -52 187 -119 234 -149 152 -94 159 -137 52 -295 -225 -332 -254 -757 -76 -1085 23 -42 72 -133 109 -203 38 -70 95 -162 127 -205 33 -43 86 -116 118 -163 205 -296 480 -494 819 -592 77 -21 149 -46 160 -54 30 -21 742 -20 770 1 27 21 104 41 274 74 520 101 1191 349 1606 594 71 42 192 104 270 139 283 125 442 220 706 416 85 63 220 160 300 215 597 411 973 923 1061 1447 89 531 -477 1382 -1020 1535 -204 57 -239 109 -197 290 20 84 53 317 66 465 6 69 18 176 26 238 16 133 20 692 4 787 -5 33 -15 110 -20 170 -29 299 -119 663 -283 1151 -223 658 -294 848 -462 1229 -29 66 -72 164 -94 219 -183 433 -341 720 -524 954 -297 380 -732 603 -1018 523 -152 -42 -182 -27 -314 159 -428 603 -1228 797 -1621 393 -121 -124 -153 -126 -281 -16 -651 558 -1558 409 -1797 -294 -50 -147 -84 -176 -163 -141 -28 13 -2448 2022 -2530 2101 -23 22 -47 53 -54 69 -13 32 -440 46 -452 14z" fill="#fff" stroke="#000" stroke-width="440" stroke-linejoin="round"/>
+  <g fill="none" stroke="#000" stroke-width="8" stroke-linecap="round">
+    <path d="M97 62 C106 72 116 84 128 96"/>
+    <path d="M149 53 C156 62 163 72 170 84"/>
+    <path d="M197 65 C202 72 207 79 211 87"/>
+    <path d="M86 140 C84 148 84 156 87 165"/>
+    <path d="M133.5 262 C150 274 180 276 215 262 C240 250 255 232 258 211"/>
   </g>
 </svg>
