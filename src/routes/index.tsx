@@ -6,6 +6,7 @@ import Monitor from '@/components/home/Monitor';
 import Projects from '@/components/home/Projects';
 import TypeWriter from '@/components/home/TypeWriter';
 import WorkExperience from '@/components/home/WorkExperience';
+import { useHideBackground } from '@/layouts/SiteLayout';
 import { pageTitle } from '@/lib/site';
 
 const TITLE = pageTitle('Home');
@@ -29,6 +30,9 @@ function Home() {
 
     const visibilityDelay = 500;
 
+    // Keep the animated background covered while the intro types.
+    useHideBackground(!contentVisible);
+
     useEffect(() => {
         introPlayed = true;
     }, []);
@@ -49,7 +53,6 @@ function Home() {
 
     return (
         <>
-            <div className={`${contentVisible ? "opacity-0" : "opacity-100 h-svh"} transition-all duration-400 -z-10 fixed inset-0 bg-dark`}></div>
             <Link
                 className={`${typingDone ? "-mt-10" : "mt-[30vh] sm:mt-[40vh]"} flex justify-center sm:justify-start w-min text-xs lg:text-sm transition-all duration-400 ease-in-out z-10`}
                 to="/"
