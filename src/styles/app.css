@@ -46,10 +46,10 @@
    The hotspot is the fingertip. `cursor-pointer` uses the same hand, so the whole site keeps one cursor.
    The same glove pinching is the grab cursor, with its hotspot between the thumb and index finger. */
 @theme {
-    --cursor-default: url('../assets/cursor.svg') 1 1, default;
-    --cursor-pointer: url('../assets/cursor.svg') 1 1, pointer;
-    --cursor-grab: url('../assets/cursor-grab.svg') 8 11, grab;
-    --cursor-grabbing: url('../assets/cursor-grab.svg') 8 11, grabbing;
+    --cursor-default: url('../assets/cursor.svg') 1 5, default;
+    --cursor-pointer: url('../assets/cursor.svg') 1 5, pointer;
+    --cursor-grab: url('../assets/cursor-grab.svg') 6 11, grab;
+    --cursor-grabbing: url('../assets/cursor-grab.svg') 6 11, grabbing;
 }
 
 html {
