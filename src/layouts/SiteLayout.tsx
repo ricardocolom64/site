@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { PropsWithChildren, useEffect, useState } from "react";
 
-import grid from '@/assets/cylindrical-grid.svg';
+import Background from '@/components/common/Background';
 import TypeWriter from "@/components/home/TypeWriter";
 
 interface WindowProps {
@@ -25,24 +25,7 @@ export default function SiteLayout({ children, hideHeader = false }: PropsWithCh
                     }`}
             />
 
-            <div
-                className="
-                fixed inset-0 z-0 pointer-events-none
-                flex
-                justify-center
-            "
-            >
-                <img
-                    src={grid}
-                    alt=""
-                    className="
-                    w-svw
-                    mask-[radial-gradient(ellipse_50%_50%_at_50%_50%,#000_50%,transparent_100%)]
-                    mask-no-repeat
-                    mask-center
-                    object-cover"
-                />
-            </div>
+            <Background />
 
             <main className="flex flex-col gap-4 lg:gap-16 items-center sm:items-start z-10 flex-1">
                 {
