@@ -3,6 +3,7 @@ import { PropsWithChildren, useEffect, useState } from "react";
 
 import Background from '@/components/common/Background';
 import TypeWriter from "@/components/home/TypeWriter";
+import { orbitCamera } from '@/lib/camera';
 
 interface WindowProps {
     hideHeader?: boolean;
@@ -18,6 +19,8 @@ export default function SiteLayout({ children, hideHeader = false }: PropsWithCh
         return () => clearTimeout(timeout);
     }, []);
 
+    useEffect(() => orbitCamera(), []);
+
     return (
         <div className="flex flex-col items-center justify-start min-h-svh px-6 pt-20 pb-3 sm:pb-20">
             <div
@@ -27,7 +30,7 @@ export default function SiteLayout({ children, hideHeader = false }: PropsWithCh
 
             <Background />
 
-            <main className="flex flex-col gap-4 lg:gap-16 items-center sm:items-start z-10 flex-1">
+            <main data-camera-depth={0} className="flex flex-col gap-4 lg:gap-16 items-center sm:items-start z-10 flex-1">
                 {
                     !hideHeader && <Link
                         className="w-min h-min flex justify-center sm:justify-start -mt-10 text-xs lg:text-sm transition-all duration-400 ease-in-out z-10"
