@@ -1,15 +1,28 @@
 import { Link } from "@tanstack/react-router";
-import { PropsWithChildren, useEffect, useState } from "react";
+import { createContext, PropsWithChildren, useContext, useEffect, useState } from "react";
 
-import grid from '@/assets/cylindrical-grid.svg';
+import Background from '@/components/common/Background';
 import TypeWriter from "@/components/home/TypeWriter";
+import { Plane, Scene } from '@/lib/scene/react';
+import { DEPTH } from '@/lib/scene/tokens';
 
 interface WindowProps {
     hideHeader?: boolean;
 }
 
+const HideBackground = createContext<(hidden: boolean) => void>(() => { });
+
+export function useHideBackground(hidden: boolean) {
+    const setHidden = useContext(HideBackground);
+    useEffect(() => {
+        setHidden(hidden);
+        return () => setHidden(false);
+    }, [setHidden, hidden]);
+}
+
 export default function SiteLayout({ children, hideHeader = false }: PropsWithChildren<WindowProps>) {
     const [contentVisible, setContentVisible] = useState(false);
+    const [backgroundHidden, setBackgroundHidden] = useState(false);
 
     const visibilityDelay = 50;
 
@@ -25,36 +38,23 @@ export default function SiteLayout({ children, hideHeader = false }: PropsWithCh
                     }`}
             />
 
-            <div
-                className="
-                fixed inset-0 z-0 pointer-events-none
-                flex
-                justify-center
-            "
-            >
-                <img
-                    src={grid}
-                    alt=""
-                    className="
-                    w-svw
-                    mask-[radial-gradient(ellipse_50%_50%_at_50%_50%,#000_50%,transparent_100%)]
-                    mask-no-repeat
-                    mask-center
-                    object-cover"
-                />
-            </div>
+            <HideBackground.Provider value={setBackgroundHidden}>
+                <Scene>
+                    <Background covered={backgroundHidden} />
 
-            <main className="flex flex-col gap-4 lg:gap-16 items-center sm:items-start z-10 flex-1">
-                {
-                    !hideHeader && <Link
-                        className="w-min h-min flex justify-center sm:justify-start -mt-10 text-xs lg:text-sm transition-all duration-400 ease-in-out z-10"
-                        to="/"
-                    >
-                        <TypeWriter isStatic />
-                    </Link>
-                }
-                {children}
-            </main>
+                    <Plane as="main" pose={{ z: DEPTH.page }} className="flex flex-col gap-4 lg:gap-16 items-center sm:items-start z-10 flex-1">
+                        {
+                            !hideHeader && <Link
+                                className="w-min h-min flex justify-center sm:justify-start -mt-10 text-xs lg:text-sm transition-all duration-400 ease-in-out z-10"
+                                to="/"
+                            >
+                                <TypeWriter isStatic />
+                            </Link>
+                        }
+                        {children}
+                    </Plane>
+                </Scene>
+            </HideBackground.Provider>
         </div>
     );
 }
