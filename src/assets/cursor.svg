@@ -1,20 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="22" height="32" viewBox="0 0 22 32">
+<svg xmlns="http://www.w3.org/2000/svg" width="26" height="32" viewBox="0 0 26 32">
   <defs>
-    <path id="hand" d="M5.6 0.2 C6.8 0 7.6 0.6 8.2 1.6 L12.4 8.8 C12.8 8 13.2 7.2 14 6.9 C15 6.4 16.6 6.6 16.6 7.6 C16.6 8.6 16 9.4 16.2 10.4 C16.8 13 17.6 17 18.4 20.2 C19.6 20.8 21.4 22 21.6 24.2 C21.8 27 20.8 29.6 18.4 31 C16.2 32.2 12.8 32.2 11 31.2 C9.8 30.4 9.2 29.2 9.6 28.2 C7 26.6 4.2 24 2.6 21.8 C1.4 20 0.4 18.8 0.4 17.4 C0.4 16.2 0.9 15.6 1.6 15.3 C1.1 14 1.4 12.6 2.6 12.2 C2.4 10.4 3.4 8.8 5 8.8 C6.4 8.8 7.6 9.6 8.6 10.6 L4.3 2.6 C3.9 1.2 4.6 0.3 5.6 0.2 Z"/>
-    <path id="cuff" d="M9.6 28.2 C12.4 27.6 16.4 24.6 18.4 20.2 C19.6 20.8 21.4 22 21.6 24.2 C21.8 27 20.8 29.6 18.4 31 C16.2 32.2 12.8 32.2 11 31.2 C9.8 30.4 9.2 29.2 9.6 28.2 Z"/>
+    <path id="hand" d="M4.4 0.4 C5.8 0.2 6.8 0.9 7.4 2 L11.2 8.6 C11.8 7.6 13 7.2 14.2 7.6 C15.2 7.9 15.8 8.6 16.1 9.3 C17 8.7 18.4 8.8 19.3 9.6 C19.9 10.1 20.2 10.8 20.3 11.4 C21.4 11.2 22.6 11.9 23 13 C23.6 14.6 23.8 17 23.6 19 C25 19.8 26 21.6 25.8 23.6 C25.6 26.4 24 29.2 21.4 30.8 C19 32.2 15 32.2 13 31 C11.6 30.2 10.9 28.8 11.2 27.6 C8.6 26.4 6 24.2 4.6 21.6 C3.6 19.8 3 17.6 3.2 15.6 C3.4 14 4.2 12.9 5.4 12.4 C6 12.2 6.5 12.1 6.9 12 L3.2 2.8 C2.9 1.4 3.4 0.5 4.4 0.4 Z"/>
+    <path id="cuff" d="M11.2 27.6 C14 26.8 19 24 23.6 19 C25 19.8 26 21.6 25.8 23.6 C25.6 26.4 24 29.2 21.4 30.8 C19 32.2 15 32.2 13 31 C11.6 30.2 10.9 28.8 11.2 27.6 Z"/>
     <clipPath id="clip"><use href="#hand"/></clipPath>
-    <radialGradient id="palm" gradientUnits="userSpaceOnUse" cx="10.5" cy="13" r="15">
+    <radialGradient id="palm" gradientUnits="userSpaceOnUse" cx="9" cy="10" r="18.5">
       <stop offset="0" stop-color="#ffffff"/>
       <stop offset="0.35" stop-color="#f3f3f3"/>
       <stop offset="0.62" stop-color="#c4c4c4"/>
-      <stop offset="0.85" stop-color="#727272"/>
+      <stop offset="0.85" stop-color="#747474"/>
       <stop offset="1" stop-color="#3a3a3a"/>
     </radialGradient>
-    <linearGradient id="wrist" gradientUnits="userSpaceOnUse" x1="12" y1="22" x2="14.2" y2="26">
-      <stop offset="0" stop-color="#3a3a3a" stop-opacity="0"/>
-      <stop offset="1" stop-color="#2e2e2e" stop-opacity="0.85"/>
+    <linearGradient id="wrist" gradientUnits="userSpaceOnUse" x1="14" y1="19.5" x2="16.4" y2="25">
+      <stop offset="0" stop-color="#2e2e2e" stop-opacity="0"/>
+      <stop offset="1" stop-color="#2e2e2e" stop-opacity="0.75"/>
     </linearGradient>
-    <linearGradient id="roll" gradientUnits="userSpaceOnUse" x1="14.6" y1="25.3" x2="18.2" y2="30.9">
+    <linearGradient id="roll" gradientUnits="userSpaceOnUse" x1="17" y1="24.4" x2="20.6" y2="30.6">
       <stop offset="0" stop-color="#3c3c3c"/>
       <stop offset="0.18" stop-color="#9a9a9a"/>
       <stop offset="0.4" stop-color="#eeeeee"/>
@@ -22,29 +22,31 @@
       <stop offset="0.85" stop-color="#a8a8a8"/>
       <stop offset="1" stop-color="#5a5a5a"/>
     </linearGradient>
-    <radialGradient id="bulge" gradientUnits="userSpaceOnUse" cx="18.6" cy="26.4" r="4.6">
+    <radialGradient id="bulge" gradientUnits="userSpaceOnUse" cx="22.4" cy="25.6" r="4.6">
       <stop offset="0" stop-color="#ffffff" stop-opacity="0.85"/>
       <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
     </radialGradient>
   </defs>
 
   <g clip-path="url(#clip)">
-    <rect width="22" height="32" fill="url(#palm)"/>
+    <rect width="26" height="32" fill="url(#palm)"/>
     <g stroke="#ffffff" stroke-linecap="round" fill="none">
-      <path d="M6.2 2 L9.8 8.6" stroke-width="2.6" opacity="0.3"/>
-      <path d="M6.2 2 L9.8 8.6" stroke-width="1.4" opacity="0.4"/>
+      <path d="M5.4 2 L9.2 9.4" stroke-width="2.6" opacity="0.3"/>
+      <path d="M5.4 2 L9.2 9.4" stroke-width="1.4" opacity="0.4"/>
     </g>
-    <rect width="22" height="32" fill="url(#wrist)"/>
+    <rect width="26" height="32" fill="url(#wrist)"/>
     <use href="#cuff" fill="url(#roll)"/>
     <use href="#cuff" fill="url(#bulge)"/>
   </g>
   <use href="#hand" fill="none" stroke="#2b2b2b" stroke-width="0.4" stroke-linejoin="round"/>
 
-  <g fill="none" stroke="#5c5c5c" stroke-width="0.45" stroke-linecap="round">
-    <path d="M8.6 10.6 C9.2 11.2 9.8 11.6 10.4 11.8"/>
-    <path d="M12.4 8.8 C12.8 9.8 13.4 10.6 14.2 11.2"/>
-    <path d="M2.6 12.2 C3.8 12.3 4.8 12.7 5.6 13.3"/>
-    <path d="M1.6 15.3 C2.6 15.4 3.5 15.8 4.2 16.4"/>
-    <path d="M9.6 28.2 C12.4 27.6 16.4 24.6 18.4 20.2" stroke="#262626" stroke-width="0.6"/>
+  <g fill="none" stroke="#575757" stroke-width="0.45" stroke-linecap="round">
+    <path d="M6.9 12 C6.5 13.4 6.5 14.8 7 16.2"/>
+    <path d="M16.1 9.3 C15.8 10 15.6 10.6 15.6 11.2"/>
+    <path d="M20.3 11.4 C20 12 19.9 12.6 19.9 13.2"/>
+    <path d="M15.4 17.4 C14.8 18.6 14.4 19.8 14.4 21.2"/>
+    <path d="M18 17.2 C17.4 18.4 17 19.6 17 21"/>
+    <path d="M20.6 17.4 C20.1 18.4 19.8 19.4 19.8 20.6"/>
+    <path d="M11.2 27.6 C14 26.8 19 24 23.6 19" stroke="#262626" stroke-width="0.6"/>
   </g>
 </svg>
