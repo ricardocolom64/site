@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="32" height="31" viewBox="-8 -8 271 266">
   <defs>
-    <path id="hand" d="M0.5 52 C6 41 18 27 26 21.8 C36 14 44 11.5 53 13 C58 13.8 65 14 68 13.5 C75 12 80 8 84 6.5 C89 4.8 94 4.6 99 6.5 C108 0 128 -1.5 145 2.5 C160 6 173 12 180 21 C186 26 189 32 191 44 C196 62 202 92 208.5 113 C222 135 223 168 205 182 C185 197 150 204 126 197 C117 194 111 190 108.5 186 C104 176 96 170 87.4 167 C72.6 164 62.9 157 55.2 145 C47.5 133 38.4 123 24.6 112.4 C17.2 106.6 15.4 104.7 12.4 98.6 C7.6 89 14.6 80.8 30.2 77.6 C37.2 76.2 44.2 78 53.2 83.8 C60 88 67 92 70.2 95.8 C75 102 77.5 97.4 75.9 84.2 L75.3 78.6 C74.4 70.7 71 68.2 51.9 61.2 C41.7 57.5 42.7 57.4 37.4 62.9 C28.7 71.7 23.1 74.6 17.4 73.3 C9.9 71.5 5.8 68.8 2.8 63.5 C1 60 -0.5 55 0.5 52 Z"/>
-    <path id="cuff" d="M108.5 186 C107.7 188.5 108 191.2 108 191.2 C110.3 210 111.4 213.2 117.4 219.4 C123.8 226.2 133.3 231.2 144.2 233.6 C150 235 153 236 158.6 236 C166 236 170 234 175.5 232.7 C183.6 230.4 196.5 224.1 206.5 217.5 C211 214 216 208 224.2 197.6 C228.6 192.2 229.5 190.4 233.6 179.9 C240 163 242 158 240 151 C237.8 141.9 233.2 132.3 228.6 127.3 C226.9 125.4 225.3 124.3 217.8 120.2 C212 117 210 116 208.5 113 Z"/>
+    <path id="hand" d="M0.5 52 C6 41 18 27 26 21.8 C36 14 44 11.5 53 13 C58 13.8 65 14 68 13.5 C75 12 80 8 84 6.5 C89 4.8 94 4.6 99 6.5 C108 0 128 -1.5 145 2.5 C160 6 173 12 180 21 C186 26 189 32 191 44 C196 62 202 92 208.5 113 C 210.1 131 209.1 147.8 197.3 163.3 C 183.1 179.8 161.8 191.3 140.2 193.5 C 128.6 193.9 118.3 191.7 108.5 186 C102.5 182.5 96 170 87.4 167 C72.6 164 62.9 157 55.2 145 C47.5 133 38.4 123 24.6 112.4 C17.2 106.6 15.4 104.7 12.4 98.6 C7.6 89 14.6 80.8 30.2 77.6 C37.2 76.2 44.2 78 53.2 83.8 C60 88 67 92 70.2 95.8 C75 102 77.5 97.4 75.9 84.2 L75.3 78.6 C74.4 70.7 71 68.2 51.9 61.2 C41.7 57.5 42.7 57.4 37.4 62.9 C28.7 71.7 23.1 74.6 17.4 73.3 C9.9 71.5 5.8 68.8 2.8 63.5 C1 60 -0.5 55 0.5 52 Z"/>
+    <path id="cuff" d="M 101.9 179.2 C 109 182.6 110.1 185 109.3 188.5 C 105.4 195.9 105.7 204.7 110.1 211.1 C 113.3 215.6 116.3 220.3 118.7 222.2 C 123.6 227.8 129.7 231.4 140.2 233.2 C 146.9 233.4 152.7 232.7 161.8 229.6 C 172.3 226.3 185.7 219.8 199 210.3 C 207.7 204.8 214.3 198.7 218.4 195.1 C 229.9 185.3 236.6 173.9 237.2 162.9 C 237.9 151.7 224.4 135.3 212.8 133.3 C 209.2 132.8 208.2 131.2 208.1 127.8 Z"/>
     <clipPath id="handClip"><use href="#hand"/></clipPath>
     <clipPath id="cuffClip"><use href="#cuff"/></clipPath>
     <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="5"/></filter>
@@ -23,14 +23,14 @@
       <stop offset="0" stop-color="#2e2e2e" stop-opacity="0"/>
       <stop offset="1" stop-color="#2e2e2e" stop-opacity="0.5"/>
     </linearGradient>
-    <linearGradient id="roll" gradientUnits="userSpaceOnUse" x1="158" y1="186" x2="172" y2="238">
+    <linearGradient id="roll" gradientUnits="userSpaceOnUse" x1="158.6" y1="177.4" x2="180.1" y2="230.3">
       <stop offset="0" stop-color="#5e5e5e"/>
       <stop offset="0.2" stop-color="#bdbdbd"/>
       <stop offset="0.5" stop-color="#fafafa"/>
       <stop offset="0.8" stop-color="#c4c4c4"/>
       <stop offset="1" stop-color="#7a7a7a"/>
     </linearGradient>
-    <linearGradient id="rollEnd" gradientUnits="userSpaceOnUse" x1="195" y1="170" x2="243" y2="160">
+    <linearGradient id="rollEnd" gradientUnits="userSpaceOnUse" x1="194.7" y1="170.3" x2="239.0" y2="162.2">
       <stop offset="0" stop-color="#3a3a3a" stop-opacity="0"/>
       <stop offset="1" stop-color="#3a3a3a" stop-opacity="0.45"/>
     </linearGradient>
@@ -55,7 +55,7 @@
     <use href="#cuff" fill="url(#roll)"/>
     <g clip-path="url(#cuffClip)">
       <use href="#cuff" fill="url(#rollEnd)"/>
-      <path d="M118 222 C145 232 185 226 230 190" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity="0.75" filter="url(#soft)"/>
+      <path d="M 124.6 219.4 C 153.5 216.4 193.6 199.6 226.1 166.9" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity="0.75" filter="url(#soft)"/>
       <use href="#cuff" fill="none" stroke="#000" stroke-width="18" opacity="0.18" filter="url(#soft)"/>
       <use href="#hand" fill="#000" opacity="0.4" filter="url(#softer)" transform="translate(4 8)"/>
     </g>
