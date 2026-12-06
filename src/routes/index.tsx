@@ -6,6 +6,7 @@ import Monitor from '@/components/home/Monitor';
 import Projects from '@/components/home/Projects';
 import TypeWriter from '@/components/home/TypeWriter';
 import WorkExperience from '@/components/home/WorkExperience';
+import { useHideBackground } from '@/layouts/SiteLayout';
 import { pageTitle } from '@/lib/site';
 
 const TITLE = pageTitle('Home');
@@ -29,6 +30,9 @@ function Home() {
 
     const visibilityDelay = 500;
 
+    // Keep the animated background covered while the intro types.
+    useHideBackground(!contentVisible);
+
     useEffect(() => {
         introPlayed = true;
     }, []);
@@ -49,7 +53,6 @@ function Home() {
 
     return (
         <>
-            <div className={`${contentVisible ? "opacity-0" : "opacity-100 h-svh"} transition-all duration-400 -z-10 fixed inset-0 bg-dark`}></div>
             <Link
                 className={`${typingDone ? "-mt-10" : "mt-[30vh] sm:mt-[40vh]"} flex justify-center sm:justify-start w-min text-xs lg:text-sm transition-all duration-400 ease-in-out z-10`}
                 to="/"
@@ -57,7 +60,7 @@ function Home() {
                 <TypeWriter isStatic={skipIntro} onTypingDone={() => setTypingDone(true)} />
             </Link>
             {/* Collapsed during the intro so the hidden content doesn't make the page scrollable. */}
-            <div className={`${contentVisible ? "" : "h-0"} sm:pt-4 overflow-hidden flex flex-col gap-16 transition-all duration-500`}>
+            <div className={`${contentVisible ? "" : "h-0 overflow-hidden"} sm:pt-4 flex flex-col gap-16 transition-all duration-500`}>
                 <div className="flex flex-col justify-center lg:flex-row lg:justify-between sm:gap-16 items-center lg:items-start">
                     <div className={`flex flex-col h-[calc(100svh-96px)] sm:h-auto transition-opacity duration-500 delay-0 ${contentVisible ? "opacity-100" : "opacity-0"}`}>
                         <div className="h-full flex items-center">
