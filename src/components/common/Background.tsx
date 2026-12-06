@@ -1,40 +1,34 @@
 import { useEffect, useRef } from 'react';
 
 import gridSvg from '@/assets/cylindrical-grid.svg';
-import { animateBackground } from '@/lib/background';
+import { animateBackground, GRID_CAMERA_DEPTH, GRID_SCALE } from '@/lib/background';
 
-// The fixed backdrop: the cylindrical grid, soft rotating light bands, and thin
-// loops with sparks running along them. All three drift apart slightly on scroll.
 export default function Background() {
     const gridRef = useRef<HTMLImageElement>(null);
-    const bandsRef = useRef<HTMLCanvasElement>(null);
+    const auroraRef = useRef<HTMLDivElement>(null);
     const linesRef = useRef<HTMLCanvasElement>(null);
 
     useEffect(() => {
-        const [grid, bands, lines] = [gridRef.current, bandsRef.current, linesRef.current];
-        if (!grid || !bands || !lines) return;
-        return animateBackground({ grid, bands, lines });
+        const [grid, aurora, lines] = [gridRef.current, auroraRef.current, linesRef.current];
+        if (!grid || !aurora || !lines) return;
+        return animateBackground({ grid, aurora, lines });
     }, []);
 
     return (
         <div aria-hidden className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
-            <div className="absolute inset-0 flex justify-center">
+            <div data-camera-depth={GRID_CAMERA_DEPTH} className="absolute inset-0 flex justify-center">
                 <img
                     ref={gridRef}
                     src={gridSvg}
                     alt=""
-                    style={{ transform: 'scale(1.08)' }}
-                    className="w-svw mask-[radial-gradient(ellipse_50%_50%_at_50%_50%,#000_50%,transparent_100%)] mask-center mask-no-repeat object-cover will-change-transform"
+                    style={{ transform: `scale(${GRID_SCALE})` }}
+                    className="w-svw object-cover opacity-70 will-change-transform"
                 />
             </div>
-            <canvas
-                ref={bandsRef}
-                className="absolute mask-[radial-gradient(closest-side,#000_40%,transparent_72%)] mask-no-repeat will-change-transform"
-            />
-            <canvas
-                ref={linesRef}
-                className="absolute inset-0 size-full mask-[radial-gradient(62%_62%_at_52%_56%,#000_60%,transparent_100%)] mask-no-repeat will-change-transform"
-            />
+            <div ref={auroraRef} className="absolute inset-0" />
+            <canvas ref={linesRef} className="absolute inset-0 size-full" />
+            {/* Fixed vignette over all layers. */}
+            <div className="absolute inset-0 bg-radial-[ellipse_70%_55%_at_50%_50%] from-transparent from-35% to-dark to-100%" />
         </div>
     );
 }
