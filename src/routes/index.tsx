@@ -57,7 +57,7 @@ function Home() {
                 <TypeWriter isStatic={skipIntro} onTypingDone={() => setTypingDone(true)} />
             </Link>
             {/* Collapsed during the intro so the hidden content doesn't make the page scrollable. */}
-            <div className={`${contentVisible ? "" : "h-0"} sm:pt-4 overflow-hidden flex flex-col gap-16 transition-all duration-500`}>
+            <div className={`${contentVisible ? "" : "h-0 overflow-hidden"} sm:pt-4 flex flex-col gap-16 transition-all duration-500`}>
                 <div className="flex flex-col justify-center lg:flex-row lg:justify-between sm:gap-16 items-center lg:items-start">
                     <div className={`flex flex-col h-[calc(100svh-96px)] sm:h-auto transition-opacity duration-500 delay-0 ${contentVisible ? "opacity-100" : "opacity-0"}`}>
                         <div className="h-full flex items-center">

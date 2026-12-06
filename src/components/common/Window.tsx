@@ -14,7 +14,7 @@ export default function Window({ name, children }: PropsWithChildren<WindowProps
     return (
         <div className="sm:min-w-93 h-full flex flex-col flex-1">
             <div className="relative w-full pt-[34px] px-2.5 pb-2.5">
-                <div className="relative flex flex-col justify-center items-center w-full">
+                <div data-camera-depth={25} className="relative flex flex-col justify-center items-center w-full">
                     <div className="absolute inset-0 -z-5 bg-dark/50 mask-t-from-95%" />
                     {children}
                 </div>
@@ -28,7 +28,7 @@ export default function Window({ name, children }: PropsWithChildren<WindowProps
 // along straight horizontal edges, so the joins don't show.
 function WindowFrame({ name }: { name: string }) {
     return (
-        <div className="pointer-events-none absolute inset-0 flex">
+        <div data-camera-depth={-25} className="pointer-events-none absolute inset-0 flex">
             <div className="relative min-w-0">
                 <div className="-mt-2.5 pl-3 pr-1 truncate text-xl font-bold font-folk text-shadow-sm text-shadow-neo/25">{name}</div>
                 <div className={`${BORDER} inset-x-0 top-6 bottom-0 border-2 border-r-0 rounded-l`} />
