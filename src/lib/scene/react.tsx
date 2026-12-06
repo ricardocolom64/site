@@ -1,8 +1,8 @@
 import { createContext, useContext, useEffect, useRef, useState, type HTMLAttributes, type PropsWithChildren } from 'react';
 
 import { orbitControl } from '@/lib/scene/camera';
+import { addPlane, startScene, type PlaneNode } from '@/lib/scene/planes';
 import type { Pose } from '@/lib/scene/pose';
-import { addPlane, startScene, type PlaneNode } from '@/lib/scene/scene';
 
 const ParentPlane = createContext<PlaneNode | undefined>(undefined);
 

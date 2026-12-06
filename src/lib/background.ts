@@ -5,7 +5,7 @@
 import { camera } from '@/lib/scene/camera';
 import { liftedProjector } from '@/lib/scene/math';
 import type { Pose } from '@/lib/scene/pose';
-import { addPlane, parallaxOffset } from '@/lib/scene/scene';
+import { addPlane, parallaxOffset } from '@/lib/scene/planes';
 
 const TRAIL = 1.6; // trail length, radians
 const SEG = 7; // trail segments

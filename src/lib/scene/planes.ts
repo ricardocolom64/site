@@ -10,9 +10,9 @@
 // `transform`. Off under reduced motion.
 
 import { camera } from '@/lib/scene/camera';
-import { parallaxFor } from '@/lib/scene/depths';
 import { nestedShift, poseCss, worldMatrix, type Point } from '@/lib/scene/math';
 import { isRest, type Pose, type View } from '@/lib/scene/pose';
+import { parallaxFor } from '@/lib/scene/tokens';
 
 export interface PlaneNode {
     el?: HTMLElement;
