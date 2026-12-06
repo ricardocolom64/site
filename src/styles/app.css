@@ -13,6 +13,7 @@
 
     --color-neo: #00ff9e;
     --color-neo-secondary: #00ff9e20;
+    --color-neo-dim: #0b7a52;
     --color-neo-grey: #0f0f0f;
     --color-neo-grey-secondary: #1f1f1f;
 }
@@ -23,6 +24,12 @@
 }
 
 @layer utilities {
+    /* Pointed ends, like the option bars in Melee's menus. */
+    .clip-hex {
+        --cut: 18px;
+        clip-path: polygon(0 50%, var(--cut) 0, calc(100% - var(--cut)) 0, 100% 50%, calc(100% - var(--cut)) 100%, var(--cut) 100%);
+    }
+
     .bg-neo-grid {
         background-image: linear-gradient(to right, var(--color-neo-secondary) 1px, transparent 1px),
             linear-gradient(to bottom, var(--color-neo-secondary) 1px, transparent 1px);
