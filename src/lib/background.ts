@@ -2,8 +2,10 @@
 // Rays are drawn once and moved by the compositor; loops redraw at ~60 fps without canvas filters.
 // Reduced motion: one still frame, no parallax.
 
-import { cameraProjector } from '@/lib/camera';
+import { camera } from '@/lib/scene/camera';
 import { DEPTH, depthFor, parallaxFor } from '@/lib/scene/depths';
+import { liftedProjector } from '@/lib/scene/math';
+import type { Pose } from '@/lib/scene/pose';
 import { addPlane } from '@/lib/scene/scene';
 
 const TRAIL = 1.6; // trail length, radians
@@ -12,50 +14,48 @@ const STEPS_PER_RAD = 24; // polyline resolution of a loop
 const FRAME_MS = 1000 / 60 - 2; // slack so 60 Hz never drops frames
 
 interface Loop {
-    rx: number; // share of screen diagonal
-    ry: number;
-    tilt: number;
-    ox?: number; // share of width
-    oy?: number; // share of height
+    /** A circle in 3D: `tiltX` leans it back from facing the viewer, `roll` turns it about the view axis. */
+    pose: Pose;
+    radius: number; // share of screen diagonal
+    ox?: number; // centre offset, share of width
+    oy?: number; // centre offset, share of height
     colour: string;
     alpha: number;
     phase: number;
-    depth: number; // px moved per px scrolled
     sparks: [speed: number, offset: number][];
     faint?: boolean;
 }
 
 const LOOPS: Loop[] = [
-    { rx: 0.4, ry: 0.25, tilt: 0.95, colour: '#9dffd9', alpha: 0.16, phase: 0, depth: 0.05, sparks: [[0.222, 0]] },
-    { rx: 0.23, ry: 0.15, tilt: -0.55, ox: 0.07, colour: '#7dffcf', alpha: 0.144, phase: 2, depth: 0.085, sparks: [[-0.292, 2]] },
+    { pose: { z: -200, tiltX: 51.3, roll: 54.4 }, radius: 0.4, colour: '#9dffd9', alpha: 0.16, phase: 0, sparks: [[0.222, 0]] },
+    { pose: { z: -130, tiltX: 49.3, roll: -31.5 }, radius: 0.23, ox: 0.07, colour: '#7dffcf', alpha: 0.144, phase: 2, sparks: [[-0.292, 2]] },
     {
-        rx: 0.15,
-        ry: 0.085,
-        tilt: 0.5,
+        pose: { z: -80, tiltX: 55.5, roll: 28.6 },
+        radius: 0.15,
         ox: 0.25,
         oy: 0.24,
         colour: '#7dffcf',
         alpha: 0.08,
         phase: 3.5,
-        depth: 0.11,
         sparks: [[0.187, 4]],
         faint: true,
     },
     {
-        rx: 0.48,
-        ry: 0.18,
-        tilt: -0.4,
+        pose: { z: -170, tiltX: 68, roll: -22.9 },
+        radius: 0.48,
         colour: '#3dffc0',
         alpha: 0.112,
         phase: 4,
-        depth: 0.065,
         sparks: [
             [0.163, 4],
             [0.163, 1],
         ],
     },
-    { rx: 0.3, ry: 0.27, tilt: -1.1, colour: '#9dffd9', alpha: 0.112, phase: 1, depth: 0.04, sparks: [] },
+    { pose: { z: -220, tiltX: 25.8, roll: -63 }, radius: 0.3, colour: '#9dffd9', alpha: 0.112, phase: 1, sparks: [] },
 ];
+
+const SWAY = 6.9; // deg: loops rock about their roll rather than spinning, so the layout holds
+const SWAY_RATE = 0.015; // rad/s
 
 interface Ray {
     y: number; // share of height
@@ -308,22 +308,12 @@ export function animateBackground({ grid, aurora, lines }: BackgroundLayers): ()
         lc.globalCompositeOperation = 'lighter';
         lc.lineCap = 'round';
         for (const l of LOOPS) {
-            const tilt = l.tilt + 0.12 * Math.sin(t * 0.015 + l.phase);
-            const rx = l.rx * R,
-                ry = l.ry * R;
-            const x0 = cx + (l.ox ?? 0) * W,
-                y0 = cy + (l.oy ?? 0) * H - scroll * l.depth;
-            const ct = Math.cos(tilt),
-                st = Math.sin(tilt);
-            // Each loop is a circle of radius rx, leaned back about its long axis until it
-            // looks like the rx × ry ellipse, at its own depth: turning the camera reveals it.
-            const lean = Math.sqrt(1 - (ry / rx) ** 2);
-            const project = cameraProjector(depthFor(l.depth));
-            const at = (a: number) => {
-                const ex = rx * Math.cos(a),
-                    ey = ry * Math.sin(a);
-                return project(x0 + ex * ct - ey * st, y0 + ex * st + ey * ct, rx * Math.sin(a) * lean);
-            };
+            const r = l.radius * R,
+                x0 = cx + (l.ox ?? 0) * W,
+                y0 = cy + (l.oy ?? 0) * H - scroll * parallaxFor(l.pose.z);
+            const pose = { ...l.pose, roll: (l.pose.roll ?? 0) + SWAY * Math.sin(t * SWAY_RATE + l.phase) };
+            const project = liftedProjector(pose, camera.view, { x: W / 2, y: H / 2 }, { x: x0, y: y0 });
+            const at = (a: number) => project(x0 + r * Math.cos(a), y0 + r * Math.sin(a));
             const arc = (a0: number, a1: number) => {
                 const n = Math.max(2, Math.ceil(Math.abs(a1 - a0) * STEPS_PER_RAD));
                 lc.beginPath();
