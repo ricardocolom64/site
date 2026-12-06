@@ -45,8 +45,8 @@
 /* A pointing glove, like the hand that picks fighters in Melee, mirrored to point up-left like a system pointer.
    The hotspot is the fingertip. `cursor-pointer` uses the same hand, so the whole site keeps one cursor. */
 @theme {
-    --cursor-default: url('../assets/cursor.svg') 5 3, default;
-    --cursor-pointer: url('../assets/cursor.svg') 5 3, pointer;
+    --cursor-default: url('../assets/cursor.svg') 4 2, default;
+    --cursor-pointer: url('../assets/cursor.svg') 4 2, pointer;
 }
 
 html {
