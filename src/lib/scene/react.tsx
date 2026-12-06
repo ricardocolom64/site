@@ -1,0 +1,47 @@
+import { createContext, useContext, useEffect, useRef, useState, type HTMLAttributes, type PropsWithChildren } from 'react';
+
+import { orbitControl } from '@/lib/scene/camera';
+import type { Pose } from '@/lib/scene/pose';
+import { addPlane, startScene, type PlaneNode } from '@/lib/scene/scene';
+
+const ParentPlane = createContext<PlaneNode | undefined>(undefined);
+
+/** Renders the scene's planes from the camera, and lets the visitor drag to orbit it. */
+export function Scene({ children }: PropsWithChildren) {
+    useEffect(() => {
+        const stopScene = startScene();
+        const stopOrbit = orbitControl();
+        return () => {
+            stopOrbit();
+            stopScene();
+        };
+    }, []);
+    return children;
+}
+
+type PlaneProps = PropsWithChildren<{ pose: Pose; as?: 'div' | 'main' } & HTMLAttributes<HTMLElement>>;
+
+/** An element placed in the scene at `pose`. Planes inside it are nested in it. */
+export function Plane({ pose, as: Tag = 'div', children, ...props }: PlaneProps) {
+    const parent = useContext(ParentPlane);
+    const [node] = useState<PlaneNode>(() => ({ pose, parent }));
+    const ref = useRef<HTMLDivElement>(null);
+    const { z, tiltX, tiltY, roll } = pose;
+
+    useEffect(() => {
+        node.el = ref.current ?? undefined;
+        return addPlane(node);
+    }, [node]);
+
+    useEffect(() => {
+        node.pose = { z, tiltX, tiltY, roll };
+    }, [node, z, tiltX, tiltY, roll]);
+
+    return (
+        <ParentPlane.Provider value={node}>
+            <Tag ref={ref} {...props}>
+                {children}
+            </Tag>
+        </ParentPlane.Provider>
+    );
+}

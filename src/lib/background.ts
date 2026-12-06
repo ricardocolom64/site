@@ -3,6 +3,8 @@
 // Reduced motion: one still frame, no parallax.
 
 import { cameraProjector } from '@/lib/camera';
+import { DEPTH, depthFor, parallaxFor } from '@/lib/scene/depths';
+import { addPlane } from '@/lib/scene/scene';
 
 const TRAIL = 1.6; // trail length, radians
 const SEG = 7; // trail segments
@@ -116,12 +118,9 @@ const RAYS: Ray[] = [
     { y: 0.85, angle: -0.2, len: 0.4, width: 20, colour: '#9dffd9', alpha: 0.176, strands: 2, duration: 28, delay: 5.6, reach: 0.5, depth: 0.09 },
 ];
 
-const GRID_DEPTH = 0.03;
+const GRID_DEPTH = parallaxFor(DEPTH.grid);
 const SPARK_ALPHA = 0.48;
 const HEAD_ALPHA = 0.85;
-// Camera depth (px) from scroll depth, so layers that scroll faster also sit nearer.
-const cameraDepth = (scrollDepth: number) => -300 + scrollDepth * 2000;
-export const GRID_CAMERA_DEPTH = cameraDepth(GRID_DEPTH);
 export const GRID_SCALE = 1.2; // overscan, so the grid's edges stay hidden when the camera turns
 
 function makeGlowSprite() {
@@ -206,11 +205,12 @@ export function animateBackground({ grid, aurora, lines }: BackgroundLayers): ()
 
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const glow = makeGlowSprite();
-    // Each ray sits in a wrapper of its own, so the camera can move it without touching its flight.
+    // Each ray sits on a plane of its own, so the camera can move it without touching its flight.
+    const removePlanes: (() => void)[] = [];
     const rays = RAYS.map((ray) => {
         const layer = document.createElement('div');
         layer.className = 'absolute inset-0';
-        layer.dataset.cameraDepth = String(cameraDepth(ray.depth));
+        removePlanes.push(addPlane({ el: layer, pose: { z: depthFor(ray.depth) } }));
         const canvas = document.createElement('canvas');
         canvas.className = 'absolute top-0 left-0 origin-left will-change-transform';
         layer.append(canvas);
@@ -318,7 +318,7 @@ export function animateBackground({ grid, aurora, lines }: BackgroundLayers): ()
             // Each loop is a circle of radius rx, leaned back about its long axis until it
             // looks like the rx × ry ellipse, at its own depth: turning the camera reveals it.
             const lean = Math.sqrt(1 - (ry / rx) ** 2);
-            const project = cameraProjector(cameraDepth(l.depth));
+            const project = cameraProjector(depthFor(l.depth));
             const at = (a: number) => {
                 const ex = rx * Math.cos(a),
                     ey = ry * Math.sin(a);
@@ -368,6 +368,7 @@ export function animateBackground({ grid, aurora, lines }: BackgroundLayers): ()
 
     const stopRays = () => {
         flights.forEach((f) => f.cancel());
+        removePlanes.forEach((remove) => remove());
         rays.forEach((el) => el.parentElement?.remove());
     };
 

@@ -1,7 +1,9 @@
 import { useEffect, useRef } from 'react';
 
 import gridSvg from '@/assets/cylindrical-grid.svg';
-import { animateBackground, GRID_CAMERA_DEPTH, GRID_SCALE } from '@/lib/background';
+import { animateBackground, GRID_SCALE } from '@/lib/background';
+import { DEPTH } from '@/lib/scene/depths';
+import { Plane } from '@/lib/scene/react';
 
 export default function Background() {
     const gridRef = useRef<HTMLImageElement>(null);
@@ -16,7 +18,7 @@ export default function Background() {
 
     return (
         <div aria-hidden className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
-            <div data-camera-depth={GRID_CAMERA_DEPTH} className="absolute inset-0 flex justify-center">
+            <Plane pose={{ z: DEPTH.grid }} className="absolute inset-0 flex justify-center">
                 <img
                     ref={gridRef}
                     src={gridSvg}
@@ -24,7 +26,7 @@ export default function Background() {
                     style={{ transform: `scale(${GRID_SCALE})` }}
                     className="w-svw object-cover opacity-70 will-change-transform"
                 />
-            </div>
+            </Plane>
             <div ref={auroraRef} className="absolute inset-0" />
             <canvas ref={linesRef} className="absolute inset-0 size-full" />
             {/* Fixed vignette over all layers. */}

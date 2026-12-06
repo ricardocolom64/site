@@ -1,5 +1,8 @@
 import { PropsWithChildren } from 'react';
 
+import { DEPTH } from '@/lib/scene/depths';
+import { Plane } from '@/lib/scene/react';
+
 interface WindowProps {
     name: string;
 }
@@ -14,10 +17,10 @@ export default function Window({ name, children }: PropsWithChildren<WindowProps
     return (
         <div className="sm:min-w-93 h-full flex flex-col flex-1">
             <div className="relative w-full pt-[34px] px-2.5 pb-2.5">
-                <div data-camera-depth={25} className="relative flex flex-col justify-center items-center w-full">
+                <Plane pose={{ z: DEPTH.content }} className="relative flex flex-col justify-center items-center w-full">
                     <div className="absolute inset-0 -z-5 bg-dark/50 mask-t-from-95%" />
                     {children}
-                </div>
+                </Plane>
                 <WindowFrame name={name} />
             </div>
         </div>
@@ -28,7 +31,7 @@ export default function Window({ name, children }: PropsWithChildren<WindowProps
 // along straight horizontal edges, so the joins don't show.
 function WindowFrame({ name }: { name: string }) {
     return (
-        <div data-camera-depth={-25} className="pointer-events-none absolute inset-0 flex">
+        <Plane pose={{ z: DEPTH.frame }} className="pointer-events-none absolute inset-0 flex">
             <div className="relative min-w-0">
                 <div className="-mt-2.5 pl-3 pr-1 truncate text-xl font-bold font-folk text-shadow-sm text-shadow-neo/25">{name}</div>
                 <div className={`${BORDER} inset-x-0 top-6 bottom-0 border-2 border-r-0 rounded-l`} />
@@ -53,6 +56,6 @@ function WindowFrame({ name }: { name: string }) {
                 <div className={`${BORDER} inset-0 border-2 border-l-0 rounded-r`} />
                 <div className={`${BORDER} left-0 top-1.5 right-1.5 bottom-1.5 border-2 border-l-0 rounded-r-xs`} />
             </div>
-        </div>
+        </Plane>
     );
 }
