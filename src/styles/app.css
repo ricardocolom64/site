@@ -48,8 +48,8 @@
 @theme {
     --cursor-default: url('../assets/cursor.svg') 1 1, default;
     --cursor-pointer: url('../assets/cursor.svg') 1 1, pointer;
-    --cursor-grab: url('../assets/cursor-grab.svg') 5 11, grab;
-    --cursor-grabbing: url('../assets/cursor-grab.svg') 5 11, grabbing;
+    --cursor-grab: url('../assets/cursor-grab.svg') 8 11, grab;
+    --cursor-grabbing: url('../assets/cursor-grab.svg') 8 11, grabbing;
 }
 
 html {
