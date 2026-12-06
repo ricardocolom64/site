@@ -5,7 +5,7 @@ import { animateBackground, GRID_OVERSCAN } from '@/lib/background';
 import { Plane } from '@/lib/scene/react';
 import { DEPTH } from '@/lib/scene/tokens';
 
-export default function Background() {
+export default function Background({ covered = false }: { covered?: boolean }) {
     const auroraRef = useRef<HTMLDivElement>(null);
     const linesRef = useRef<HTMLCanvasElement>(null);
 
@@ -24,6 +24,7 @@ export default function Background() {
             <canvas ref={linesRef} className="absolute inset-0 size-full" />
             {/* Fixed vignette over all layers. */}
             <div className="absolute inset-0 bg-radial-[ellipse_70%_55%_at_50%_50%] from-transparent from-35% to-dark to-100%" />
+            <div className={`absolute inset-0 bg-dark ${covered ? 'opacity-100' : 'opacity-0 transition-opacity duration-400'}`} />
         </div>
     );
 }
