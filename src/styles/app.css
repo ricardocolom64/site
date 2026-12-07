@@ -45,11 +45,11 @@
 /* A pointing glove, like the hand that picks fighters in Melee, mirrored to point up-left like a system pointer.
    The hotspot is the fingertip. `cursor-pointer` uses the same hand, so the whole site keeps one cursor.
    The same glove pinching is the grab cursor, with its hotspot between the thumb and index finger.
-   `cursor-pointer-bent` is an alternative style of the pointer with the index finger curled further. */
+   `cursor-pointer-bent` is an alternative style of the pointer with the index finger hinged lower at the knuckle. */
 @theme {
     --cursor-default: url('../assets/cursor.svg') 1 5, default;
     --cursor-pointer: url('../assets/cursor.svg') 1 5, pointer;
-    --cursor-pointer-bent: url('../assets/cursor-bent.svg') 1 7, pointer;
+    --cursor-pointer-bent: url('../assets/cursor-bent.svg') 1 5, pointer;
     --cursor-grab: url('../assets/cursor-grab.svg') 6 11, grab;
     --cursor-grabbing: url('../assets/cursor-grab.svg') 6 11, grabbing;
 }
