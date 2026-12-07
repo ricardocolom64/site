@@ -15,7 +15,7 @@ const DIAGONAL = 'absolute h-[26px] w-[2.6px] bg-neo origin-bottom-left -skew-x-
 
 export default function Window({ name, children }: PropsWithChildren<WindowProps>) {
     return (
-        <div className="sm:min-w-93 h-full flex flex-col flex-1">
+        <div data-no-orbit className="sm:min-w-93 h-full flex flex-col flex-1">
             <div className="relative w-full pt-[34px] px-2.5 pb-2.5">
                 <Plane pose={{ z: DEPTH.content }} className="relative flex flex-col justify-center items-center w-full">
                     <div className="absolute inset-0 -z-5 bg-dark/50 rounded-b-xl rounded-tr-xl mask-t-from-95%" />

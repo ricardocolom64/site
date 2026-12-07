@@ -45,15 +45,15 @@
 }
 
 /* A pointing glove, like the hand that picks fighters in Melee, mirrored to point up-left like a system pointer.
-   The hotspot is the fingertip. `cursor-pointer` uses the same hand, so the whole site keeps one cursor.
-   The same glove pinching is the grab cursor, with its hotspot between the thumb and index finger.
-   `cursor-pointer-bent` is an alternative style of the pointer with the index finger hinged lower at the knuckle. */
+   - Default: the pointing glove, hotspot at the fingertip.
+   - Pointer (links, buttons, `cursor-pointer`): the same glove and hotspot, with its P1 tag lit neo green.
+   - Grab (`cursor-grab`/`cursor-grabbing`): the glove pinching; while <html> has `cursor-grabbing`, it wins everywhere.
+     Its hotspot keeps its cuff where the pointing glove's cuff is, so the hand doesn't jump when a drag starts. */
 @theme {
-    --cursor-default: url('../assets/cursor.svg') 1 5, default;
-    --cursor-pointer: url('../assets/cursor.svg') 1 5, pointer;
-    --cursor-pointer-bent: url('../assets/cursor-bent.svg') 1 5, pointer;
-    --cursor-grab: url('../assets/cursor-grab.svg') 6 11, grab;
-    --cursor-grabbing: url('../assets/cursor-grab.svg') 6 11, grabbing;
+    --cursor-default: url('../assets/cursor.svg') 3 9, default;
+    --cursor-pointer: url('../assets/cursor-hover.svg') 3 9, pointer;
+    --cursor-grab: url('../assets/cursor-grab.svg') 2 2, grab;
+    --cursor-grabbing: url('../assets/cursor-grab.svg') 2 2, grabbing;
 }
 
 html {
@@ -71,16 +71,18 @@ button,
     cursor: var(--cursor-pointer);
 }
 
-@utility cursor-pointer-bent {
-    cursor: var(--cursor-pointer-bent);
-}
-
 @utility cursor-grab {
     cursor: var(--cursor-grab);
 }
 
 @utility cursor-grabbing {
     cursor: var(--cursor-grabbing);
+}
+
+/* Whatever is being dragged, the grab glove shows over links and hover cursors too. */
+html.cursor-grabbing,
+html.cursor-grabbing * {
+    cursor: var(--cursor-grabbing) !important;
 }
 
 @media (prefers-color-scheme: dark) {
