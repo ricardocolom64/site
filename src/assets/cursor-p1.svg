@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="130" height="110" viewBox="-5 -5 130 110">
+  <!-- The "P1" player tag that Melee's selection glove carries: blocky upright letters in one flat colour (grey here)
+       with a thin dark outline. Cursor SVGs can't load other files, so each cursor embeds a copy of this badge;
+       edit it here, then update the copies in cursor.svg, cursor-hover.svg and cursor-grab.svg. The copy in
+       cursor-hover.svg (the cursor over links and buttons) fills the letters in the site's neo green, #00ff9e, instead of grey. -->
+  <defs>
+    <path id="p1Glyphs" d="M0 0 H60 L70 10 V50 L60 60 H28 V100 H0 Z M28 22 V40 H42 V22 Z M90 0 H120 V100 H94 V44 H78 V30 Z"/>
+  </defs>
+  <g id="p1">
+    <use href="#p1Glyphs" fill="none" stroke="#141414" stroke-width="9" stroke-linejoin="miter"/>
+    <use href="#p1Glyphs" fill="#a3a3a3"/>
+  </g>
+</svg>

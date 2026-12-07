@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="59" viewBox="-25.0 -8 288.0 266">
+  <defs>
+    <path id="hand" d="M0.5 52 C6 41 18 27 26 21.8 C36 14 44 11.5 53 13 C58 13.8 65 14 68 13.5 C75 12 80 8 84 6.5 C89 4.8 94 4.6 99 6.5 C108 0 128 -1.5 145 2.5 C160 6 173 12 180 21 C186 26 189 32 191 44 C196 62 202 92 208.5 113 C 210.1 131 209.1 147.8 197.3 163.3 C 183.1 179.8 161.8 191.3 140.2 193.5 C 128.6 193.9 118.3 191.7 108.5 186 C102.5 182.5 96 170 87.4 167 C72.6 164 62.9 157 55.2 145 C47.5 133 38.4 123 24.6 112.4 C17.2 106.6 15.4 104.7 12.4 98.6 C7.6 89 14.6 80.8 30.2 77.6 C37.2 76.2 44.2 78 53.2 83.8 C60 88 67 92 70.2 95.8 C75 102 77.5 97.4 75.9 84.2 L75.3 78.6 C74.4 70.7 71 68.2 51.9 61.2 C41.7 57.5 42.7 57.4 37.4 62.9 C28.7 71.7 23.1 74.6 17.4 73.3 C9.9 71.5 5.8 68.8 2.8 63.5 C1 60 -0.5 55 0.5 52 Z"/>
+    <path id="cuff" d="M 101.9 179.2 C 109 182.6 110.1 185 109.3 188.5 C 105.4 195.9 105.7 204.7 110.1 211.1 C 113.3 215.6 116.3 220.3 118.7 222.2 C 123.6 227.8 129.7 231.4 140.2 233.2 C 146.9 233.4 152.7 232.7 161.8 229.6 C 172.3 226.3 185.7 219.8 199 210.3 C 207.7 204.8 214.3 198.7 218.4 195.1 C 229.9 185.3 236.6 173.9 237.2 162.9 C 237.9 151.7 224.4 135.3 212.8 133.3 C 209.2 132.8 208.2 131.2 208.1 127.8 Z"/>
+    <clipPath id="handClip"><use href="#hand"/></clipPath>
+    <clipPath id="cuffClip"><use href="#cuff"/></clipPath>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="5"/></filter>
+    <filter id="softer" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="10"/></filter>
+    <filter id="shadow" x="-20%" y="-20%" width="150%" height="150%"><feGaussianBlur stdDeviation="6"/></filter>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9"/></filter>
+    <radialGradient id="light" gradientUnits="userSpaceOnUse" cx="70" cy="70" r="185">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.35" stop-color="#f6f6f6"/>
+      <stop offset="0.6" stop-color="#d6d6d6"/>
+      <stop offset="0.82" stop-color="#9a9a9a"/>
+      <stop offset="1" stop-color="#6a6a6a"/>
+    </radialGradient>
+    <linearGradient id="side" gradientUnits="userSpaceOnUse" x1="125" y1="100" x2="210" y2="85">
+      <stop offset="0" stop-color="#2e2e2e" stop-opacity="0"/>
+      <stop offset="1" stop-color="#2e2e2e" stop-opacity="0.6"/>
+    </linearGradient>
+    <linearGradient id="low" gradientUnits="userSpaceOnUse" x1="120" y1="135" x2="150" y2="198">
+      <stop offset="0" stop-color="#2e2e2e" stop-opacity="0"/>
+      <stop offset="1" stop-color="#2e2e2e" stop-opacity="0.5"/>
+    </linearGradient>
+    <linearGradient id="roll" gradientUnits="userSpaceOnUse" x1="158.6" y1="177.4" x2="180.1" y2="230.3">
+      <stop offset="0" stop-color="#5e5e5e"/>
+      <stop offset="0.2" stop-color="#bdbdbd"/>
+      <stop offset="0.5" stop-color="#fafafa"/>
+      <stop offset="0.8" stop-color="#c4c4c4"/>
+      <stop offset="1" stop-color="#7a7a7a"/>
+    </linearGradient>
+    <linearGradient id="rollEnd" gradientUnits="userSpaceOnUse" x1="194.7" y1="170.3" x2="239.0" y2="162.2">
+      <stop offset="0" stop-color="#3a3a3a" stop-opacity="0"/>
+      <stop offset="1" stop-color="#3a3a3a" stop-opacity="0.45"/>
+    </linearGradient>
+    <linearGradient id="edge" gradientUnits="userSpaceOnUse" x1="20" y1="20" x2="210" y2="235">
+      <stop offset="0" stop-color="#a8a8a8"/>
+      <stop offset="0.5" stop-color="#7a7a7a"/>
+      <stop offset="1" stop-color="#3a3a3a"/>
+    </linearGradient>
+    <linearGradient id="creaseInk" gradientUnits="userSpaceOnUse" x1="60" y1="5" x2="150" y2="40">
+      <stop offset="0" stop-color="#8a8a8a"/>
+      <stop offset="1" stop-color="#5a5a5a"/>
+    </linearGradient>
+  </defs>
+  <g id="all">
+
+  <g opacity="0.35" filter="url(#shadow)" transform="translate(7 9) rotate(2 121 118)">
+    <use href="#cuff" fill="#000"/>
+    <use href="#hand" fill="#000"/>
+  </g>
+
+  <g transform="rotate(2 121 118)">
+    <use href="#cuff" fill="url(#roll)"/>
+    <g clip-path="url(#cuffClip)">
+      <use href="#cuff" fill="url(#rollEnd)"/>
+      <path d="M 124.6 219.4 C 153.5 216.4 193.6 199.6 226.1 166.9" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity="0.75" filter="url(#soft)"/>
+      <use href="#cuff" fill="none" stroke="#000" stroke-width="18" opacity="0.18" filter="url(#soft)"/>
+      <use href="#hand" fill="#000" opacity="0.4" filter="url(#softer)" transform="translate(4 8)"/>
+    </g>
+    <use href="#cuff" fill="none" stroke="url(#edge)" stroke-width="3.2" stroke-opacity="0.85" stroke-linejoin="round"/>
+
+    <g clip-path="url(#handClip)">
+      <rect x="-30" y="-30" width="300" height="300" fill="url(#light)"/>
+      <rect x="-30" y="-30" width="300" height="300" fill="url(#side)"/>
+      <rect x="-30" y="-30" width="300" height="300" fill="url(#low)"/>
+      <g fill="none" stroke="#000" stroke-linecap="round" opacity="0.28" filter="url(#soft)">
+        <path d="M68 13.5 C88 16 108 22 124 31" stroke-width="16" transform="translate(-1 5)"/>
+        <path d="M99 6.5 C113 8.5 128 12 141 18.5" stroke-width="14" transform="translate(-1 5)"/>
+        <path d="M17.4 73.3 C23 74.6 28.7 71.7 37.4 62.9 C42.7 57.4 41.7 57.5 51.9 61.2 C71 68.2 74.4 70.7 75.3 78.6" stroke-width="14" transform="translate(0 -5)"/>
+        <path d="M30.2 77.6 C37.2 76.2 44.2 78 53.2 83.8 C60 88 67 92 70.2 95.8 C75 102 77.5 97.4 75.9 84.2" stroke-width="16" transform="translate(0 6)"/>
+      </g>
+      <use href="#hand" fill="none" stroke="#000" stroke-width="22" opacity="0.14" filter="url(#soft)"/>
+      <g fill="#fff" filter="url(#glow)">
+        <ellipse cx="45" cy="34" rx="28" ry="10" transform="rotate(-30 45 34)" opacity="0.9"/>
+        <ellipse cx="112" cy="14" rx="18" ry="7" transform="rotate(10 112 14)" opacity="0.8"/>
+        <ellipse cx="42" cy="92" rx="22" ry="8" transform="rotate(15 42 92)" opacity="0.8"/>
+        <ellipse cx="100" cy="120" rx="40" ry="30" transform="rotate(35 100 120)" opacity="0.7"/>
+      </g>
+    </g>
+    <use href="#hand" fill="none" stroke="url(#edge)" stroke-width="3.2" stroke-opacity="0.85" stroke-linejoin="round"/>
+    <g fill="none" stroke="url(#creaseInk)" stroke-width="3.2" stroke-opacity="0.85" stroke-linecap="round">
+      <path d="M68 13.5 C88 16 108 22 124 31"/>
+      <path d="M99 6.5 C113 8.5 128 12 141 18.5"/>
+    </g>
+  </g>
+  </g>
+  <!-- P1 badge: a copy of cursor-p1.svg -->
+  <g transform="translate(105.7 96.5) scale(0.740)">
+    <defs>
+      <path id="p1Glyphs" d="M0 0 H60 L70 10 V50 L60 60 H28 V100 H0 Z M28 22 V40 H42 V22 Z M90 0 H120 V100 H94 V44 H78 V30 Z"/>
+    </defs>
+    <g>
+      <use href="#p1Glyphs" fill="none" stroke="#141414" stroke-width="9" stroke-linejoin="miter"/>
+      <use href="#p1Glyphs" fill="#a3a3a3"/>
+    </g>
+  </g>
+</svg>
