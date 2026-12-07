@@ -30,11 +30,13 @@ const MAX_STEP_MS = 100; // longer gaps (a background tab) ease as if this long
 const REST_EPSILON = 0.01; // deg: closer than this to rest counts as rest
 const PRIMARY_BUTTON = 0;
 const INTERACTIVE = 'a, button, input, textarea, select, label, [role="button"], [role="option"], [tabindex]';
+// Drags start on the backdrop only: never on interactive elements, nor inside anything marked `data-no-orbit` (e.g. windows).
+const NO_DRAG = `${INTERACTIVE}, [data-no-orbit]`;
 const clamp = (v: number, max: number) => Math.max(-max, Math.min(max, v));
 
 /**
  * Click and drag to orbit; releasing eases back to rest. Off under
- * reduced motion, and drags never start on interactive elements. Returns a cleanup function.
+ * reduced motion, and drags never start on interactive elements or inside `data-no-orbit`. Returns a cleanup function.
  */
 export function orbitControl(): () => void {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return () => {};
@@ -61,7 +63,7 @@ export function orbitControl(): () => void {
 
     const onDown = (e: PointerEvent) => {
         if (e.pointerType === 'touch' || e.button !== PRIMARY_BUTTON) return;
-        if ((e.target as Element).closest(INTERACTIVE)) return;
+        if ((e.target as Element).closest(NO_DRAG)) return;
         start = { x: e.clientX, y: e.clientY };
     };
 

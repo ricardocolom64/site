@@ -44,6 +44,47 @@
     --color-foreground: var(--foreground);
 }
 
+/* A pointing glove, like the hand that picks fighters in Melee, mirrored to point up-left like a system pointer.
+   - Default: the pointing glove, hotspot at the fingertip.
+   - Pointer (links, buttons, `cursor-pointer`): the same glove and hotspot, with its P1 tag lit neo green.
+   - Grab (`cursor-grab`/`cursor-grabbing`): the glove pinching; while <html> has `cursor-grabbing`, it wins everywhere.
+     Its hotspot keeps its cuff where the pointing glove's cuff is, so the hand doesn't jump when a drag starts. */
+@theme {
+    --cursor-default: url('../assets/cursor.svg') 3 9, default;
+    --cursor-pointer: url('../assets/cursor-hover.svg') 3 9, pointer;
+    --cursor-grab: url('../assets/cursor-grab.svg') 2 2, grab;
+    --cursor-grabbing: url('../assets/cursor-grab.svg') 2 2, grabbing;
+}
+
+html {
+    cursor: var(--cursor-default);
+}
+
+a,
+button,
+[role='button'],
+[role='option'] {
+    cursor: var(--cursor-pointer);
+}
+
+@utility cursor-pointer {
+    cursor: var(--cursor-pointer);
+}
+
+@utility cursor-grab {
+    cursor: var(--cursor-grab);
+}
+
+@utility cursor-grabbing {
+    cursor: var(--cursor-grabbing);
+}
+
+/* Whatever is being dragged, the grab glove shows over links and hover cursors too. */
+html.cursor-grabbing,
+html.cursor-grabbing * {
+    cursor: var(--cursor-grabbing) !important;
+}
+
 @media (prefers-color-scheme: dark) {
     :root {
         --background: #0a0a0a;
