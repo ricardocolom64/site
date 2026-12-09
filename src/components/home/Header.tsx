@@ -3,7 +3,7 @@ import AgeCounter from "./AgeCounter";
 export default function Header() {
     return (
         <div className="flex flex-col gap-8 w-full lg:w-xl">
-            <div className="flex flex-col w-full items-center sm:items-left font-folk">
+            <div data-no-orbit className="flex flex-col w-full items-center sm:items-left font-folk">
                 <div className="text-4xl lg:text-6xl font-bold tracking-tight text-shadow-md text-shadow-neo/50">
                     Ricardo Colom
                 </div>
@@ -11,7 +11,7 @@ export default function Header() {
                     Software Engineer
                 </div>
             </div>
-            <div className="text-sm lg:text-base sm:mx-0 sm:max-w-2xl text-center lg:text-left flex flex-col items-center lg:items-start gap-4 sm:gap-6">
+            <div data-no-orbit className="text-sm lg:text-base sm:mx-0 sm:max-w-2xl text-center lg:text-left flex flex-col items-center lg:items-start gap-4 sm:gap-6">
                 <div className="max-w-102 lg:max-w-full">
                     {"Hi! I'm Rick."}
                 </div>

@@ -35,8 +35,8 @@ const NO_DRAG = `${INTERACTIVE}, [data-no-orbit]`;
 const clamp = (v: number, max: number) => Math.max(-max, Math.min(max, v));
 
 /**
- * Click and drag to orbit; releasing eases back to rest. Off under
- * reduced motion, and drags never start on interactive elements or inside `data-no-orbit`. Returns a cleanup function.
+ * Leans slightly toward the mouse; dragging the backdrop orbits further. Off under reduced motion;
+ * drags never start on interactive elements or inside `data-no-orbit`. Returns a cleanup function.
  */
 export function orbitControl(): () => void {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return () => {};
@@ -44,17 +44,28 @@ export function orbitControl(): () => void {
     let start: { x: number; y: number } | null = null;
     let dragging = false;
     let target: View = REST;
+    let lean: View = REST;
+    let base: View = REST; // lean when the drag began
     let raf = 0,
         last = 0;
+
+    const leanAt = (x: number, y: number): View => ({
+        yaw: ((x / innerWidth) * 2 - 1) * CAMERA.passiveLeanYaw,
+        pitch: -((y / innerHeight) * 2 - 1) * CAMERA.passiveLeanPitch,
+    });
+    const aim = (view: View) => {
+        target = view;
+        if (!raf) raf = requestAnimationFrame(tick);
+    };
 
     const tick = (now: number) => {
         // Frame-rate independent easing toward the target.
         const k = 1 - (1 - (dragging ? CAMERA.follow : CAMERA.settle)) ** (Math.min(now - (last || now - FRAME_MS), MAX_STEP_MS) / FRAME_MS);
         last = now;
         const view = { yaw: current.yaw + (target.yaw - current.yaw) * k, pitch: current.pitch + (target.pitch - current.pitch) * k };
-        if (!dragging && Math.abs(view.yaw) < REST_EPSILON && Math.abs(view.pitch) < REST_EPSILON) {
+        if (!dragging && Math.abs(target.yaw - view.yaw) < REST_EPSILON && Math.abs(target.pitch - view.pitch) < REST_EPSILON) {
             raf = last = 0;
-            setView(REST);
+            setView(isRest(target) ? REST : target);
             return;
         }
         setView(view);
@@ -65,28 +76,38 @@ export function orbitControl(): () => void {
         if (e.pointerType === 'touch' || e.button !== PRIMARY_BUTTON) return;
         if ((e.target as Element).closest(NO_DRAG)) return;
         start = { x: e.clientX, y: e.clientY };
+        base = lean;
+        document.documentElement.classList.add('cursor-grabbing');
     };
 
     const onMove = (e: PointerEvent) => {
-        if (!start) return;
+        if (e.pointerType === 'touch') return;
+        lean = CAMERA.passiveLean ? leanAt(e.clientX, e.clientY) : REST;
+        if (!start) return aim(lean);
         const dx = e.clientX - start.x,
             dy = e.clientY - start.y;
         if (!dragging) {
             if (Math.hypot(dx, dy) < CAMERA.dragThreshold) return;
             dragging = true;
             window.getSelection()?.removeAllRanges();
-            document.documentElement.classList.add('select-none', 'cursor-grabbing');
+            document.documentElement.classList.add('select-none');
             if (!raf) raf = requestAnimationFrame(tick);
         }
-        target = { yaw: clamp(dx * CAMERA.degPerPx, CAMERA.maxYaw), pitch: clamp(-dy * CAMERA.degPerPx, CAMERA.maxPitch) };
+        aim({ yaw: clamp(base.yaw + dx * CAMERA.degPerPx, CAMERA.maxYaw), pitch: clamp(base.pitch - dy * CAMERA.degPerPx, CAMERA.maxPitch) });
     };
 
     const onUp = () => {
         start = null;
+        document.documentElement.classList.remove('select-none', 'cursor-grabbing');
         if (!dragging) return;
         dragging = false;
-        target = REST;
-        document.documentElement.classList.remove('select-none', 'cursor-grabbing');
+        aim(lean);
+    };
+
+    const onLeave = (e: PointerEvent) => {
+        if (e.relatedTarget || dragging) return;
+        lean = REST;
+        aim(REST);
     };
 
     window.addEventListener('pointerdown', onDown);
@@ -94,6 +115,7 @@ export function orbitControl(): () => void {
     window.addEventListener('pointerup', onUp);
     window.addEventListener('pointercancel', onUp);
     window.addEventListener('blur', onUp);
+    document.addEventListener('pointerout', onLeave);
 
     return () => {
         cancelAnimationFrame(raf);
@@ -104,5 +126,6 @@ export function orbitControl(): () => void {
         window.removeEventListener('pointerup', onUp);
         window.removeEventListener('pointercancel', onUp);
         window.removeEventListener('blur', onUp);
+        document.removeEventListener('pointerout', onLeave);
     };
 }
