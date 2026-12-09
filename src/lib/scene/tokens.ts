@@ -13,9 +13,12 @@ export const CAMERA = {
     degPerPx: 0.05, // drag sensitivity
     maxYaw: 16, // deg
     maxPitch: 10, // deg
+    passiveLean: true, // lean toward the mouse without a drag; false = only drags move the camera
+    passiveLeanYaw: 1, // deg of lean toward the mouse at the window's edges
+    passiveLeanPitch: 0.6, // deg
     dragThreshold: 4, // px before a press becomes a drag
     follow: 0.65, // share of the gap closed per 60 Hz frame while dragging
-    settle: 0.14, // ...and while easing back to rest
+    settle: 0.14, // ...and otherwise
 } as const;
 
 // Scroll parallax rises linearly with depth, from none at STILL_DEPTH.

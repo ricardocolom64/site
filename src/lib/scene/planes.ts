@@ -102,6 +102,8 @@ export function startScene(): () => void {
             queued = false;
             scrollY = window.scrollY;
             nodes.forEach(drift);
+            // Re-pivot a tilted page on the new viewport centre.
+            if (moving) render(camera.view);
         });
     };
     const onResize = () => (stale = true);
