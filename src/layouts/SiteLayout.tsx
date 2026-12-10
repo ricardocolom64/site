@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { createContext, PropsWithChildren, useContext, useEffect, useState } from "react";
 
 import Background from '@/components/common/Background';
+import ThemeToggle from '@/components/common/ThemeToggle';
 import TypeWriter from "@/components/home/TypeWriter";
 import { Plane, Scene } from '@/lib/scene/react';
 import { DEPTH } from '@/lib/scene/tokens';
@@ -32,11 +33,13 @@ export default function SiteLayout({ children, hideHeader = false }: PropsWithCh
     }, []);
 
     return (
-        <div className="flex flex-col items-center justify-start min-h-svh px-6 pt-20 pb-3 sm:pb-20">
+        <div className="relative flex flex-col items-center justify-start min-h-svh px-6 pt-20 pb-3 sm:pb-20">
             <div
                 className={`fixed inset-0 bg-dark z-50 transition-opacity duration-500 ${contentVisible ? 'opacity-0 pointer-events-none' : 'opacity-100'
                     }`}
             />
+
+            <ThemeToggle className="absolute top-4 right-4 z-20 sm:top-6 sm:right-6" />
 
             <HideBackground.Provider value={setBackgroundHidden}>
                 <Scene>

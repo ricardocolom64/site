@@ -2,6 +2,7 @@ import { createRootRoute, HeadContent, Outlet, Scripts, useMatches, useRouterSta
 import type { ReactNode } from 'react';
 
 import SiteLayout from '@/layouts/SiteLayout';
+import { THEME_SCRIPT } from '@/lib/theme';
 import appCss from '@/styles/app.css?url';
 
 export const Route = createRootRoute({
@@ -45,8 +46,10 @@ function RootComponent() {
 
 function RootDocument({ children }: { children: ReactNode }) {
     return (
-        <html lang="en">
+        // The theme script sets data-theme on <html> before hydration, which React would otherwise flag as a mismatch.
+        <html lang="en" suppressHydrationWarning>
             <head>
+                <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
                 <HeadContent />
             </head>
             <body className="font-sans antialiased">

@@ -1,11 +1,13 @@
 // Melee-style background effects: glowing loops with sparks, and aurora rays from the left.
 // Rays are drawn once and moved by the compositor; loops redraw at ~60 fps without canvas filters.
 // Reduced motion: one still frame, no parallax.
+// Every colour is a tint of the theme's --color-glow token, so a theme change recolours the lot.
 
 import { camera } from '@/lib/scene/camera';
 import { liftedProjector } from '@/lib/scene/math';
 import type { Pose } from '@/lib/scene/pose';
 import { addPlane, parallaxOffset } from '@/lib/scene/planes';
+import { subscribeTheme } from '@/lib/theme';
 
 const TRAIL = 1.6; // trail length, radians
 const SEG = 7; // trail segments
@@ -18,7 +20,7 @@ interface Loop {
     radius: number; // share of screen diagonal
     ox?: number; // centre offset, share of width
     oy?: number; // centre offset, share of height
-    colour: string;
+    tint: number; // of the glow colour; see `tint`
     alpha: number;
     phase: number;
     sparks: [speed: number, offset: number][];
@@ -26,14 +28,14 @@ interface Loop {
 }
 
 const LOOPS: Loop[] = [
-    { pose: { z: -200, tiltX: 51.3, roll: 54.4 }, radius: 0.4, colour: '#9dffd9', alpha: 0.16, phase: 0, sparks: [[0.222, 0]] },
-    { pose: { z: -130, tiltX: 49.3, roll: -31.5 }, radius: 0.23, ox: 0.07, colour: '#7dffcf', alpha: 0.144, phase: 2, sparks: [[-0.292, 2]] },
+    { pose: { z: -200, tiltX: 51.3, roll: 54.4 }, radius: 0.4, tint: 0.62, alpha: 0.16, phase: 0, sparks: [[0.222, 0]] },
+    { pose: { z: -130, tiltX: 49.3, roll: -31.5 }, radius: 0.23, ox: 0.07, tint: 0.49, alpha: 0.144, phase: 2, sparks: [[-0.292, 2]] },
     {
         pose: { z: -80, tiltX: 55.5, roll: 28.6 },
         radius: 0.15,
         ox: 0.25,
         oy: 0.24,
-        colour: '#7dffcf',
+        tint: 0.49,
         alpha: 0.08,
         phase: 3.5,
         sparks: [[0.187, 4]],
@@ -42,7 +44,7 @@ const LOOPS: Loop[] = [
     {
         pose: { z: -170, tiltX: 68, roll: -22.9 },
         radius: 0.48,
-        colour: '#3dffc0',
+        tint: 0.24,
         alpha: 0.112,
         phase: 4,
         sparks: [
@@ -50,7 +52,7 @@ const LOOPS: Loop[] = [
             [0.163, 1],
         ],
     },
-    { pose: { z: -220, tiltX: 25.8, roll: -63 }, radius: 0.3, colour: '#9dffd9', alpha: 0.112, phase: 1, sparks: [] },
+    { pose: { z: -220, tiltX: 25.8, roll: -63 }, radius: 0.3, tint: 0.62, alpha: 0.112, phase: 1, sparks: [] },
 ];
 
 const SWAY = 6.9; // deg: loops rock about their roll rather than spinning, so the layout holds
@@ -61,7 +63,7 @@ interface Ray {
     angle: number; // radians; negative climbs to the right
     len: number; // share of width
     width: number; // px
-    colour: string;
+    tint: number; // of the glow colour; see `tint`
     alpha: number;
     strands: number;
     duration: number; // s
@@ -71,13 +73,13 @@ interface Ray {
 }
 
 const RAYS: Ray[] = [
-    { y: 0.62, angle: -0.3, len: 0.75, width: 120, colour: '#00b377', alpha: 0.176, strands: 6, duration: 44.8, delay: 0, reach: 0.7, z: -210 },
+    { y: 0.62, angle: -0.3, len: 0.75, width: 120, tint: -0.3, alpha: 0.176, strands: 6, duration: 44.8, delay: 0, reach: 0.7, z: -210 },
     {
         y: 0.95,
         angle: -0.15,
         len: 0.7,
         width: 100,
-        colour: '#00c98a',
+        tint: -0.21,
         alpha: 0.136,
         strands: 5,
         duration: 53.2,
@@ -90,7 +92,7 @@ const RAYS: Ray[] = [
         angle: -0.22,
         len: 0.65,
         width: 80,
-        colour: '#0b9e6a',
+        tint: -0.38,
         alpha: 0.128,
         strands: 4,
         duration: 58.8,
@@ -103,7 +105,7 @@ const RAYS: Ray[] = [
         angle: -0.25,
         len: 0.55,
         width: 34,
-        colour: '#3dffc0',
+        tint: 0.24,
         alpha: 0.248,
         strands: 3,
         duration: 25.2,
@@ -111,10 +113,10 @@ const RAYS: Ray[] = [
         reach: 0.66,
         z: -140,
     },
-    { y: 0.7, angle: -0.18, len: 0.45, width: 24, colour: '#5affd0', alpha: 0.208, strands: 2, duration: 22.4, delay: 7, reach: 0.58, z: -100 },
-    { y: 1, angle: -0.12, len: 0.6, width: 38, colour: '#00ff9e', alpha: 0.224, strands: 3, duration: 30.8, delay: 1.4, reach: 0.52, z: -160 },
-    { y: 0.4, angle: -0.35, len: 0.5, width: 26, colour: '#7dffcf', alpha: 0.184, strands: 2, duration: 33.6, delay: 4, reach: 0.58, z: -60 },
-    { y: 0.85, angle: -0.2, len: 0.4, width: 20, colour: '#9dffd9', alpha: 0.176, strands: 2, duration: 28, delay: 5.6, reach: 0.5, z: -120 },
+    { y: 0.7, angle: -0.18, len: 0.45, width: 24, tint: 0.35, alpha: 0.208, strands: 2, duration: 22.4, delay: 7, reach: 0.58, z: -100 },
+    { y: 1, angle: -0.12, len: 0.6, width: 38, tint: 0, alpha: 0.224, strands: 3, duration: 30.8, delay: 1.4, reach: 0.52, z: -160 },
+    { y: 0.4, angle: -0.35, len: 0.5, width: 26, tint: 0.49, alpha: 0.184, strands: 2, duration: 33.6, delay: 4, reach: 0.58, z: -60 },
+    { y: 0.85, angle: -0.2, len: 0.4, width: 20, tint: 0.62, alpha: 0.176, strands: 2, duration: 28, delay: 5.6, reach: 0.5, z: -120 },
 ];
 
 const SPARK_ALPHA = 0.48;
@@ -126,17 +128,37 @@ const HEAD_ALPHA = 0.85;
  */
 export const GRID_OVERSCAN = 1.2;
 
-function makeGlowSprite() {
+type Rgb = [r: number, g: number, b: number];
+
+/** Reads the theme's glow colour. Painting it on a 1px canvas turns any CSS colour syntax into RGB. */
+function readGlow(): Rgb {
+    const probe = document.createElement('canvas').getContext('2d', { willReadFrequently: true })!;
+    probe.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--color-glow').trim();
+    probe.fillRect(0, 0, 1, 1);
+    const [r, g, b] = probe.getImageData(0, 0, 1, 1).data;
+    return [r, g, b];
+}
+
+/** `base` moved toward white by `amount` (0 to 1), or toward black by a negative amount, as `#rrggbb`. */
+function tint(base: Rgb, amount: number, alpha = 1) {
+    const toward = amount >= 0 ? 255 : 0;
+    const t = Math.abs(amount);
+    const hex = (v: number) => Math.round(v).toString(16).padStart(2, '0');
+    const rgb = base.map((v) => hex(v + (toward - v) * t)).join('');
+    return alpha < 1 ? `#${rgb}${hex(alpha * 255)}` : `#${rgb}`;
+}
+
+function makeGlowSprite(base: Rgb) {
     const glow = document.createElement('canvas');
     glow.width = glow.height = 64;
     const g = glow.getContext('2d')!;
     const r = g.createRadialGradient(32, 32, 0, 32, 32, 32);
-    r.addColorStop(0, 'rgba(210,255,236,1)');
-    r.addColorStop(0.08, 'rgba(110,255,200,1)');
-    r.addColorStop(0.2, 'rgba(0,255,158,1)');
-    r.addColorStop(0.27, 'rgba(0,255,158,.85)');
-    r.addColorStop(0.4, 'rgba(0,255,158,.12)');
-    r.addColorStop(1, 'rgba(0,255,158,0)');
+    r.addColorStop(0, tint(base, 0.82));
+    r.addColorStop(0.08, tint(base, 0.43));
+    r.addColorStop(0.2, tint(base, 0));
+    r.addColorStop(0.27, tint(base, 0, 0.85));
+    r.addColorStop(0.4, tint(base, 0, 0.12));
+    r.addColorStop(1, tint(base, 0, 0));
     g.fillStyle = r;
     g.fillRect(0, 0, 64, 64);
     return glow;
@@ -144,7 +166,7 @@ function makeGlowSprite() {
 
 const rayWidth = (ray: Ray, W: number) => ray.width * Math.min(1, W / 1280);
 
-function drawRay(canvas: HTMLCanvasElement, ray: Ray, W: number) {
+function drawRay(canvas: HTMLCanvasElement, ray: Ray, W: number, base: Rgb) {
     const len = ray.len * W,
         width = rayWidth(ray, W),
         pad = width, // keeps the blur off the edge
@@ -164,13 +186,13 @@ function drawRay(canvas: HTMLCanvasElement, ray: Ray, W: number) {
 
     const glowFade = c.createLinearGradient(0, 0, len, 0);
     glowFade.addColorStop(0, 'transparent');
-    glowFade.addColorStop(0.5, ray.colour + '40');
-    glowFade.addColorStop(0.88, ray.colour);
+    glowFade.addColorStop(0.5, tint(base, ray.tint, 0.25));
+    glowFade.addColorStop(0.88, tint(base, ray.tint));
     glowFade.addColorStop(1, 'transparent');
     const lineFade = c.createLinearGradient(0, 0, len, 0);
     lineFade.addColorStop(0, 'transparent');
-    lineFade.addColorStop(0.6, ray.colour + '80');
-    lineFade.addColorStop(0.92, '#b8ffe4');
+    lineFade.addColorStop(0.6, tint(base, ray.tint, 0.5));
+    lineFade.addColorStop(0.92, tint(base, 0.72));
     lineFade.addColorStop(1, 'transparent');
 
     const curve = (dy: number) => {
@@ -206,7 +228,9 @@ export function animateBackground({ aurora, lines }: BackgroundLayers): () => vo
     if (!lc) return () => {};
 
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const glow = makeGlowSprite();
+    let base = readGlow();
+    let glow = makeGlowSprite(base);
+    let loopColours = LOOPS.map((l) => tint(base, l.tint));
     // Each ray sits on a plane of its own, so the camera can move it without touching its flight.
     const removePlanes: (() => void)[] = [];
     const rays = RAYS.map((ray) => {
@@ -233,7 +257,7 @@ export function animateBackground({ aurora, lines }: BackgroundLayers): () => vo
         flights = [];
         RAYS.forEach((ray, i) => {
             const el = rays[i];
-            drawRay(el, ray, W);
+            drawRay(el, ray, W, base);
             const len = ray.len * W,
                 y = ray.y * H - rayWidth(ray, W) * 1.5,
                 cos = Math.cos(ray.angle),
@@ -293,7 +317,7 @@ export function animateBackground({ aurora, lines }: BackgroundLayers): () => vo
         lc.clearRect(0, 0, W, H);
         lc.globalCompositeOperation = 'lighter';
         lc.lineCap = 'round';
-        for (const l of LOOPS) {
+        LOOPS.forEach((l, li) => {
             const r = l.radius * R,
                 x0 = cx + (l.ox ?? 0) * W,
                 y0 = cy + (l.oy ?? 0) * H + parallaxOffset(l.pose.z);
@@ -307,7 +331,7 @@ export function animateBackground({ aurora, lines }: BackgroundLayers): () => vo
                 for (let i = 1; i <= n; i++) lc.lineTo(...at(a0 + ((a1 - a0) * i) / n));
             };
             const breathe = 0.6 + 0.4 * Math.sin(t * 0.08 + l.phase);
-            lc.strokeStyle = l.colour;
+            lc.strokeStyle = loopColours[li];
             // Wide faint strokes fake a blur.
             arc(0, Math.PI * 2);
             lc.closePath();
@@ -337,12 +361,22 @@ export function animateBackground({ aurora, lines }: BackgroundLayers): () => vo
                 lc.globalAlpha = HEAD_ALPHA * breathe * (l.faint ? 0.5 : 1);
                 lc.drawImage(glow, sx - 20, sy - 20, 40, 40);
             }
-        }
+        });
     };
 
     size();
 
+    // Recolour in place: rays keep flying, loops pick the new colours up on their next frame.
+    const stopTheme = subscribeTheme(() => {
+        base = readGlow();
+        glow = makeGlowSprite(base);
+        loopColours = LOOPS.map((l) => tint(base, l.tint));
+        RAYS.forEach((ray, i) => drawRay(rays[i], ray, W, base));
+        if (reduced) frame(6);
+    });
+
     const stopRays = () => {
+        stopTheme();
         flights.forEach((f) => f.cancel());
         removePlanes.forEach((remove) => remove());
         rays.forEach((el) => el.parentElement?.remove());
