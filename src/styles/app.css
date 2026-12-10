@@ -8,6 +8,8 @@
     --font-code: 'Geist Mono', ui-monospace, SFMono-Regular, 'Courier New', monospace;
     --font-folk: 'Folk Pro', 'Geist', ui-sans-serif, system-ui, sans-serif;
 
+    --drop-shadow-glow: 0 0 4px rgb(0 0 0 / 0.5);
+
     --color-dark: #0a0a0a;
     --color-dark-text: #ededed;
 
@@ -53,6 +55,44 @@
 @theme inline {
     --color-background: var(--background);
     --color-foreground: var(--foreground);
+}
+
+/* Melee-style glove cursors, at most 32px (Chrome drops larger ones near the window's edge).
+   The grab glove's hotspot keeps its cuff where the pointer's is, so the hand doesn't jump. */
+@theme {
+    --cursor-default: url('../assets/cursor.svg') 3 4, default;
+    --cursor-pointer: url('../assets/cursor-hover.svg') 3 4, pointer;
+    --cursor-grab: url('../assets/cursor-grab.svg') 2 1, grab;
+    --cursor-grabbing: url('../assets/cursor-grab.svg') 2 1, grabbing;
+}
+
+html {
+    cursor: var(--cursor-default);
+}
+
+a,
+button,
+[role='button'],
+[role='option'] {
+    cursor: var(--cursor-pointer);
+}
+
+@utility cursor-pointer {
+    cursor: var(--cursor-pointer);
+}
+
+@utility cursor-grab {
+    cursor: var(--cursor-grab);
+}
+
+@utility cursor-grabbing {
+    cursor: var(--cursor-grabbing);
+}
+
+/* Set by the camera from press to release; wins everywhere. */
+html.cursor-grabbing,
+html.cursor-grabbing * {
+    cursor: var(--cursor-grabbing) !important;
 }
 
 @media (prefers-color-scheme: dark) {
