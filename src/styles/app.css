@@ -100,7 +100,9 @@ button,
     --color-accent: var(--color-melee-red);
     --color-glow: var(--color-melee-indigo);
     --color-dark: var(--color-melee-night);
+    /* Melee is dark whatever the OS colour scheme, so it sets the page's text colour too. */
     --background: var(--color-melee-night);
+    --foreground: var(--color-dark-text);
     /* Melee's P1 tag is red. */
     --cursor-pointer: url('../assets/cursor-hover-melee.svg') 3 4, pointer;
 
