@@ -9,26 +9,39 @@
     --font-folk: 'Folk Pro', 'Geist', ui-sans-serif, system-ui, sans-serif;
 
     --drop-shadow-glow: 0 0 4px rgb(0 0 0 / 0.5);
-
-    --color-dark: #0a0a0a;
-    --color-dark-text: #ededed;
-
-    --color-neo: #00ff9e;
-    --color-neo-secondary: #00ff9e20;
-    --color-neo-grey: #0f0f0f;
-    --color-neo-grey-secondary: #1f1f1f;
 }
 
-:root {
-    --background: #ffffff;
-    --foreground: #171717;
+/* Colour. Components only use the semantic tokens (accent, glow, dark, surface); a theme or a window
+   re-points them at a palette below, so nothing outside this file names a palette colour
+   for styling (the theme toggle's swatches, which show the palette itself, are the exception).
+   Static, so every token is emitted even when no utility uses it: themes and the background read them directly. */
+@theme static {
+    /* Neo: the site's default look. */
+    --color-neo: #00ff9e;
+
+    /* Melee: Super Smash Bros. Melee's menus. The port colours (P1 red, P2 blue, P3 yellow, P4 green), the night-sky
+       background and its indigo light. Approximations by eye, not yet checked against captures from the game. */
+    --color-melee-red: #f15959;
+    --color-melee-blue: #6565fe;
+    --color-melee-yellow: #febe3f;
+    --color-melee-green: #4ce44c;
+    --color-melee-indigo: #6b63ff;
+    --color-melee-night: #0c0b2a;
+
+    /* Semantic tokens: what components use. */
+    --color-accent: var(--color-neo); /* frames, highlights, links */
+    --color-glow: var(--color-neo); /* the animated background's light; read by src/lib/background.ts */
+    --color-dark: #0a0a0a; /* the page behind everything, and window backdrops */
+    --color-dark-text: #ededed; /* the page's text */
+    --color-surface: #0f0f0f;
+    --color-surface-raised: #1f1f1f;
 }
 
 @layer utilities {
-    .bg-neo-grid {
-        background-image: linear-gradient(to right, var(--color-neo-secondary) 1px, transparent 1px),
-            linear-gradient(to bottom, var(--color-neo-secondary) 1px, transparent 1px);
+    .bg-grid {
+        background-image: linear-gradient(to right, var(--grid-line) 1px, transparent 1px), linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
         background-size: 20px 20px;
+        --grid-line: color-mix(in srgb, var(--color-accent) 12.5%, transparent);
 
         -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 50%, transparent 100%);
         mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 50%, transparent 100%);
@@ -37,11 +50,6 @@
         -webkit-mask-position: center;
         mask-position: center;
     }
-}
-
-@theme inline {
-    --color-background: var(--background);
-    --color-foreground: var(--foreground);
 }
 
 /* Melee-style glove cursors, at most 32px (Chrome drops larger ones near the window's edge).
@@ -76,26 +84,46 @@ button,
     cursor: var(--cursor-grabbing);
 }
 
+/* Themes, chosen on <html data-theme> (see src/lib/theme.ts). Each one only re-points the semantic tokens.
+   The site has no light or dark mode of its own: every theme is dark, whatever the OS is set to.
+   Unlayered, like the page defaults below, so a theme wins over them. */
+:root[data-theme='melee'] {
+    --color-accent: var(--color-melee-red);
+    --color-glow: var(--color-melee-indigo);
+    --color-dark: var(--color-melee-night);
+    /* Melee's P1 tag is red. */
+    --cursor-pointer: url('../assets/cursor-hover-melee.svg') 3 4, pointer;
+
+    /* Each window takes a player port's colour, set by its `tone`. */
+    & [data-tone='red'] {
+        --color-accent: var(--color-melee-red);
+    }
+    & [data-tone='blue'] {
+        --color-accent: var(--color-melee-blue);
+    }
+    & [data-tone='yellow'] {
+        --color-accent: var(--color-melee-yellow);
+    }
+    & [data-tone='green'] {
+        --color-accent: var(--color-melee-green);
+    }
+}
+
 /* Set by the camera from press to release; wins everywhere. */
 html.cursor-grabbing,
 html.cursor-grabbing * {
     cursor: var(--cursor-grabbing) !important;
 }
 
-@media (prefers-color-scheme: dark) {
-    :root {
-        --background: #0a0a0a;
-        --foreground: #ededed;
-    }
-}
-
-/* Stops content jumping sideways when a page becomes scrollable (e.g. after the home intro). */
 html {
+    /* Every theme is dark, so the browser's own parts (scrollbars, form controls) are too, whatever the OS is set to. */
+    color-scheme: dark;
+    /* Stops content jumping sideways when a page becomes scrollable (e.g. after the home intro). */
     scrollbar-gutter: stable;
 }
 
 body {
-    background: var(--background);
-    color: var(--foreground);
+    background: var(--color-dark);
+    color: var(--color-dark-text);
     font-family: Geist, Arial, Helvetica, sans-serif;
 }

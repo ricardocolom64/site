@@ -67,7 +67,7 @@ function Home() {
                             <Header />
                         </div>
                         <div className="sm:hidden h-[20%] pb-12 flex flex-col justify-center">
-                            <div className="text-6xl font-code text-center text-neo motion-safe:animate-bounce">
+                            <div className="text-6xl font-code text-center text-accent motion-safe:animate-bounce">
                                 ↓
                             </div>
                         </div>

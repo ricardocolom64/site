@@ -82,7 +82,7 @@ export default function TypeWriter({ onTypingDone, isStatic = false }: TypeWrite
     return (
         <div className="w-min">
             <div className="flex space-x-[1px] font-code h-6">
-                <span className="inline-block mr-1 text-neo">$</span>
+                <span className="inline-block mr-1 text-accent">$</span>
 
                 {displayedText.split("").map((char, i) => (
                     <span

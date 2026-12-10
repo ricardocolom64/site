@@ -31,7 +31,7 @@ function LocationDotIcon() {
 export default function WorkExperience() {
     return (
         <>
-            <Window name="Work Experience">
+            <Window name="Work Experience" tone="blue">
                 <div className="w-full lg:w-4xl p-4 lg:p-8">
                     <div className="flex items-center justify-between">
                         <a
@@ -130,7 +130,7 @@ export default function WorkExperience() {
                                     key={tool}
                                     className="mx-1 lg:mx-2"
                                 >
-                                    <div className="text-center justify-center items-center border-2 border-neo rounded-sm px-3 py-1">
+                                    <div className="text-center justify-center items-center border-2 border-accent rounded-sm px-3 py-1">
                                         {tool}
                                     </div>
                                 </div>

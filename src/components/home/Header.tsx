@@ -4,10 +4,10 @@ export default function Header() {
     return (
         <div className="flex flex-col gap-8 w-full lg:w-xl">
             <div data-no-orbit className="flex flex-col w-full items-center sm:items-left font-folk">
-                <div className="text-4xl lg:text-6xl font-bold tracking-tight text-shadow-md text-shadow-neo/50">
+                <div className="text-4xl lg:text-6xl font-bold tracking-tight text-shadow-md text-shadow-accent/50">
                     Ricardo Colom
                 </div>
-                <div className="text-xl lg:text-3xl font-extralight tracking-tight text-neo text-shadow-md text-shadow-neo/50 lg:mt-2">
+                <div className="text-xl lg:text-3xl font-extralight tracking-tight text-accent text-shadow-md text-shadow-accent/50 lg:mt-2">
                     Software Engineer
                 </div>
             </div>

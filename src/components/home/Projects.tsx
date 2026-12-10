@@ -10,8 +10,8 @@ export default function Projects() {
         return (
             <div className="w-full max-w-72 lg:w-72 h-48 rounded-lg border-2 rounded-t-lg border-neutral-500">
                 <div className="flex flex-col justify-start w-full h-full">
-                    <div className="h-6 bg-neo-grey rounded-t-lg border-b-2 border-neutral-500"></div>
-                    <div className="flex-1 bg-background rounded-b-lg"></div>
+                    <div className="h-6 bg-surface rounded-t-lg border-b-2 border-neutral-500"></div>
+                    <div className="flex-1 bg-dark rounded-b-lg"></div>
                 </div>
             </div>
         )
@@ -21,9 +21,9 @@ export default function Projects() {
         return (
             <div className="w-24 h-48 rounded-lg border-2 border-neutral-500">
                 <div className="flex flex-col justify-start w-full h-full rounded-lg relative">
-                    <div className="absolute self-center top-2 w-8 h-2 bg-neo-grey-secondary rounded-md"></div>
-                    <div className="flex-1 bg-background rounded-t-lg"></div>
-                    <div className="h-6 bg-neo-grey border-t-2 rounded-b-lg border-neutral-500"></div>
+                    <div className="absolute self-center top-2 w-8 h-2 bg-surface-raised rounded-md"></div>
+                    <div className="flex-1 bg-dark rounded-t-lg"></div>
+                    <div className="h-6 bg-surface border-t-2 rounded-b-lg border-neutral-500"></div>
                 </div>
             </div>
         )
@@ -65,7 +65,7 @@ export default function Projects() {
     ] as const;
 
     return (
-        <Window name="Projects">
+        <Window name="Projects" tone="yellow">
             {/* Desktop view */}
             <div className="hidden lg:flex p-4 self-center gap-2 w-full">
                 {projectData.map((project, index) => (
@@ -80,8 +80,8 @@ export default function Projects() {
                         <div
                             className="h-96 relative transition-all overflow-hidden"
                         >
-                            <div className={`w-full h-full absolute rounded-sm transition-all duration-200 ${activeCard === index ? 'border-neo' : 'border-neutral-500'}`}></div>
-                            <div className={`w-full h-full absolute z-30 border-2 rounded-sm transition-all duration-200 ${activeCard === index ? 'border-neutral-500 group-hover:border-neo shadow-[inset_0_0_8px_8px_#73737325] group-hover:shadow-[inset_0_0_8px_8px_#00FF9E25]' : 'border-neo-grey-secondary'}`}></div>
+                            <div className={`w-full h-full absolute rounded-sm transition-all duration-200 ${activeCard === index ? 'border-accent' : 'border-neutral-500'}`}></div>
+                            <div className={`w-full h-full absolute z-30 border-2 rounded-sm transition-all duration-200 ${activeCard === index ? 'border-neutral-500 group-hover:border-accent shadow-[inset_0_0_8px_8px_#73737325] group-hover:shadow-accent/15' : 'border-surface-raised'}`}></div>
                             <div className={`w-max absolute top-4 left-9 origin-top-left rotate-90 text-sm text-shadow-sm text-shadow-neutral-100/25 font-folk z-20 transition-all duration-200 ${activeCard === index ? 'opacity-0' : 'opacity-100'}`}>
                                 {project.title}
                             </div>
@@ -113,7 +113,7 @@ export default function Projects() {
                                 </div>
                                 <div className="mt-2 flex flex-row justify-between font-semibold w-full">
                                     <div
-                                        className="group-hover:underline group-hover:text-neo group-hover:cursor-pointer transition-all duration-200"
+                                        className="group-hover:underline group-hover:text-accent group-hover:cursor-pointer transition-all duration-200"
                                     >
                                         Learn more.
                                     </div>
@@ -158,9 +158,9 @@ export default function Projects() {
                             className="h-full w-full relative transition-all overflow-hidden"
                         >
                             <div className="w-full h-full absolute rounded-sm transition-all duration-200 border-neutral-500"></div>
-                            <div className="w-full h-full absolute z-30 border-2 rounded-sm transition-all duration-200 border-neutral-500 group-hover:border-neo shadow-[inset_0_0_8px_8px_#73737325] group-hover:shadow-[inset_0_0_8px_8px_#00FF9E25]"></div>
+                            <div className="w-full h-full absolute z-30 border-2 rounded-sm transition-all duration-200 border-neutral-500 group-hover:border-accent shadow-[inset_0_0_8px_8px_#73737325] group-hover:shadow-accent/15"></div>
                             <div className="w-full h-full relative z-10 transition-all duration-200 ease-in-out opacity-100">
-                                <div className="w-24px h-24px bg-neo-grey rounded-sm border-2 border-neutral-500 px-2 text-xs absolute top-4 right-4">
+                                <div className="w-24px h-24px bg-surface rounded-sm border-2 border-neutral-500 px-2 text-xs absolute top-4 right-4">
                                     {project.year}
                                 </div>
                                 <div className="w-full h-full flex absolute bottom-10.5">
@@ -185,7 +185,7 @@ export default function Projects() {
                                 <div className="w-full mb-4 min-h-20 flex flex-col justify-center">
                                     {project.description}
                                 </div>
-                                <div className="mt-2 text-center font-semibold w-full group-hover:underline group-hover:text-neo group-hover:cursor-pointer transition-all duration-200">
+                                <div className="mt-2 text-center font-semibold w-full group-hover:underline group-hover:text-accent group-hover:cursor-pointer transition-all duration-200">
                                     Learn more.
                                 </div>
                             </div>
