@@ -11,7 +11,7 @@ export default function Projects() {
             <div className="w-full max-w-72 lg:w-72 h-48 rounded-lg border-2 rounded-t-lg border-neutral-500">
                 <div className="flex flex-col justify-start w-full h-full">
                     <div className="h-6 bg-surface rounded-t-lg border-b-2 border-neutral-500"></div>
-                    <div className="flex-1 bg-background rounded-b-lg"></div>
+                    <div className="flex-1 bg-dark rounded-b-lg"></div>
                 </div>
             </div>
         )
@@ -22,7 +22,7 @@ export default function Projects() {
             <div className="w-24 h-48 rounded-lg border-2 border-neutral-500">
                 <div className="flex flex-col justify-start w-full h-full rounded-lg relative">
                     <div className="absolute self-center top-2 w-8 h-2 bg-surface-raised rounded-md"></div>
-                    <div className="flex-1 bg-background rounded-t-lg"></div>
+                    <div className="flex-1 bg-dark rounded-t-lg"></div>
                     <div className="h-6 bg-surface border-t-2 rounded-b-lg border-neutral-500"></div>
                 </div>
             </div>

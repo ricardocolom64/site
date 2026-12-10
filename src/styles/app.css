@@ -32,14 +32,9 @@
     --color-accent: var(--color-neo); /* frames, highlights, links */
     --color-glow: var(--color-neo); /* the animated background's light; read by src/lib/background.ts */
     --color-dark: #0a0a0a; /* the page behind everything, and window backdrops */
-    --color-dark-text: #ededed;
+    --color-dark-text: #ededed; /* the page's text */
     --color-surface: #0f0f0f;
     --color-surface-raised: #1f1f1f;
-}
-
-:root {
-    --background: #ffffff;
-    --foreground: #171717;
 }
 
 @layer utilities {
@@ -55,11 +50,6 @@
         -webkit-mask-position: center;
         mask-position: center;
     }
-}
-
-@theme inline {
-    --color-background: var(--background);
-    --color-foreground: var(--foreground);
 }
 
 /* Melee-style glove cursors, at most 32px (Chrome drops larger ones near the window's edge).
@@ -95,14 +85,12 @@ button,
 }
 
 /* Themes, chosen on <html data-theme> (see src/lib/theme.ts). Each one only re-points the semantic tokens.
+   The site has no light or dark mode of its own: every theme is dark, whatever the OS is set to.
    Unlayered, like the page defaults below, so a theme wins over them. */
 :root[data-theme='melee'] {
     --color-accent: var(--color-melee-red);
     --color-glow: var(--color-melee-indigo);
     --color-dark: var(--color-melee-night);
-    /* Melee is dark whatever the OS colour scheme, so it sets the page's text colour too. */
-    --background: var(--color-melee-night);
-    --foreground: var(--color-dark-text);
     /* Melee's P1 tag is red. */
     --cursor-pointer: url('../assets/cursor-hover-melee.svg') 3 4, pointer;
 
@@ -127,20 +115,15 @@ html.cursor-grabbing * {
     cursor: var(--cursor-grabbing) !important;
 }
 
-@media (prefers-color-scheme: dark) {
-    :root {
-        --background: #0a0a0a;
-        --foreground: #ededed;
-    }
-}
-
-/* Stops content jumping sideways when a page becomes scrollable (e.g. after the home intro). */
 html {
+    /* Every theme is dark, so the browser's own parts (scrollbars, form controls) are too, whatever the OS is set to. */
+    color-scheme: dark;
+    /* Stops content jumping sideways when a page becomes scrollable (e.g. after the home intro). */
     scrollbar-gutter: stable;
 }
 
 body {
-    background: var(--background);
-    color: var(--foreground);
+    background: var(--color-dark);
+    color: var(--color-dark-text);
     font-family: Geist, Arial, Helvetica, sans-serif;
 }
