@@ -59,7 +59,7 @@ const SWAY = 6.9; // deg: loops rock about their roll rather than spinning, so t
 const SWAY_RATE = 0.015; // rad/s
 
 /** Scales every loop stroke (its glow, core and sparks) together. */
-const LOOP_WEIGHT = 1.5;
+const LOOP_WEIGHT = 2.5;
 
 interface Ray {
     y: number; // share of height
