@@ -58,6 +58,9 @@ const LOOPS: Loop[] = [
 const SWAY = 6.9; // deg: loops rock about their roll rather than spinning, so the layout holds
 const SWAY_RATE = 0.015; // rad/s
 
+/** Scales every loop stroke (its glow, core and sparks) together. */
+const LOOP_WEIGHT = 1.5;
+
 interface Ray {
     y: number; // share of height
     angle: number; // radians; negative climbs to the right
@@ -83,7 +86,7 @@ const RAYS: Ray[] = [
         alpha: 0.136,
         strands: 5,
         duration: 53.2,
-        delay: 9.8,
+        delay: 4.9,
         reach: 0.62,
         z: -200,
     },
@@ -96,7 +99,7 @@ const RAYS: Ray[] = [
         alpha: 0.128,
         strands: 4,
         duration: 58.8,
-        delay: 16.8,
+        delay: 8.4,
         reach: 0.66,
         z: -220,
     },
@@ -109,14 +112,14 @@ const RAYS: Ray[] = [
         alpha: 0.248,
         strands: 3,
         duration: 25.2,
-        delay: 3.5,
+        delay: 1.75,
         reach: 0.66,
         z: -140,
     },
-    { y: 0.7, angle: -0.18, len: 0.45, width: 24, tint: 0.35, alpha: 0.208, strands: 2, duration: 22.4, delay: 7, reach: 0.58, z: -100 },
-    { y: 1, angle: -0.12, len: 0.6, width: 38, tint: 0, alpha: 0.224, strands: 3, duration: 30.8, delay: 1.4, reach: 0.52, z: -160 },
-    { y: 0.4, angle: -0.35, len: 0.5, width: 26, tint: 0.49, alpha: 0.184, strands: 2, duration: 33.6, delay: 4, reach: 0.58, z: -60 },
-    { y: 0.85, angle: -0.2, len: 0.4, width: 20, tint: 0.62, alpha: 0.176, strands: 2, duration: 28, delay: 5.6, reach: 0.5, z: -120 },
+    { y: 0.7, angle: -0.18, len: 0.45, width: 24, tint: 0.35, alpha: 0.208, strands: 2, duration: 22.4, delay: 3.5, reach: 0.58, z: -100 },
+    { y: 1, angle: -0.12, len: 0.6, width: 38, tint: 0, alpha: 0.224, strands: 3, duration: 30.8, delay: 0.7, reach: 0.52, z: -160 },
+    { y: 0.4, angle: -0.35, len: 0.5, width: 26, tint: 0.49, alpha: 0.184, strands: 2, duration: 33.6, delay: 2, reach: 0.58, z: -60 },
+    { y: 0.85, angle: -0.2, len: 0.4, width: 20, tint: 0.62, alpha: 0.176, strands: 2, duration: 28, delay: 2.8, reach: 0.5, z: -120 },
 ];
 
 const SPARK_ALPHA = 0.48;
@@ -336,13 +339,13 @@ export function animateBackground({ aurora, lines }: BackgroundLayers): () => vo
             arc(0, Math.PI * 2);
             lc.closePath();
             lc.globalAlpha = l.alpha * breathe * 0.14;
-            lc.lineWidth = 11;
+            lc.lineWidth = 11 * LOOP_WEIGHT;
             lc.stroke();
             lc.globalAlpha = l.alpha * breathe * 0.26;
-            lc.lineWidth = 4;
+            lc.lineWidth = 4 * LOOP_WEIGHT;
             lc.stroke();
             lc.globalAlpha = l.alpha * breathe;
-            lc.lineWidth = 1.4;
+            lc.lineWidth = 1.4 * LOOP_WEIGHT;
             lc.stroke();
 
             for (const [speed, offset] of l.sparks) {
@@ -353,7 +356,7 @@ export function animateBackground({ aurora, lines }: BackgroundLayers): () => vo
                         a2 = head - (dir * TRAIL * (i + 1)) / SEG,
                         f = 1 - i / SEG;
                     lc.globalAlpha = SPARK_ALPHA * f * f * breathe * (l.faint ? 0.55 : 1);
-                    lc.lineWidth = 1.2 + 2.2 * f;
+                    lc.lineWidth = (1.2 + 2.2 * f) * LOOP_WEIGHT;
                     arc(a1, a2);
                     lc.stroke();
                 }
