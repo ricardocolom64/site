@@ -1,10 +1,12 @@
-import { PropsWithChildren } from 'react';
+import { PropsWithChildren, ReactNode } from 'react';
 
 import { Plane } from '@/lib/scene/react';
 import { DEPTH } from '@/lib/scene/tokens';
 
 interface WindowProps {
     name: string;
+    /** A short line in a box sitting on the window's bottom edge, like the description bar in Melee's menus. */
+    caption?: ReactNode;
 }
 
 const LINE = 'absolute bg-neo';
@@ -13,15 +15,24 @@ const BORDER = 'absolute border-neo';
 // 2.6px wide so the stripe measures ~2px across the slant.
 const DIAGONAL = 'absolute h-[26px] w-[2.6px] bg-neo origin-bottom-left -skew-x-[39.3deg]';
 
-export default function Window({ name, children }: PropsWithChildren<WindowProps>) {
+export default function Window({ name, caption, children }: PropsWithChildren<WindowProps>) {
     return (
-        <div data-no-orbit className="sm:min-w-93 h-full flex flex-col flex-1">
+        <div data-no-orbit className={`sm:min-w-93 h-full flex flex-col flex-1 ${caption ? 'mb-6' : ''}`}>
             <div className="relative w-full pt-[34px] px-2.5 pb-2.5">
                 <Plane pose={{ z: DEPTH.content }} className="relative flex flex-col justify-center items-center w-full">
                     <div className="absolute inset-0 -z-5 bg-dark/50 rounded-b-xl rounded-tr-xl mask-t-from-95%" />
                     {children}
                 </Plane>
                 <WindowFrame name={name} />
+                {caption && (
+                    // On the frame's plane so it moves with the frame; centred on the bottom edge by a zero-height row,
+                    // since the scene writes the plane's own transform.
+                    <Plane pose={{ z: DEPTH.frame }} className="absolute inset-x-0 bottom-0.5 z-10 flex h-0 items-center justify-center">
+                        <div className="w-max max-w-[calc(100%-40px)] rounded-lg border-2 border-neutral-500 bg-dark/92 px-4 py-1.5 text-center font-folk text-sm text-dark-text shadow-[0_0_0_4px_rgb(10_10_10/0.6),0_0_16px_rgb(0_255_158/0.12)] lg:px-8.5 lg:py-2 lg:text-lg lg:whitespace-nowrap">
+                            {caption}
+                        </div>
+                    </Plane>
+                )}
             </div>
         </div>
     );
