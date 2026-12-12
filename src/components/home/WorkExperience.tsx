@@ -28,6 +28,23 @@ function LocationDotIcon() {
     )
 }
 
+// A role's title bar: a pointed bar like a Melee menu option. The current role is
+// outlined in neo green with a lit tab at its left end; past roles are grey.
+function RoleRow({ title, dates, current = false }: { title: string; dates: string; current?: boolean }) {
+    return (
+        <div className={`clip-hex relative mt-3 p-[3px] ${current ? 'bg-neo' : 'bg-neutral-500/40'}`}>
+            <div
+                className={`clip-hex relative flex min-h-10 flex-col justify-center gap-1 px-7 py-2 lg:flex-row lg:items-center lg:justify-between lg:px-8 ${current ? 'bg-dark/95 before:absolute before:inset-y-0 before:left-0 before:w-6 before:bg-neo-dim' : 'bg-dark/80'}`}
+            >
+                <div className={`font-folk text-base lg:text-xl text-shadow-sm ${current ? 'text-dark-text text-shadow-neo/25' : 'text-neutral-400 text-shadow-neutral-100/10'}`}>
+                    {title}
+                </div>
+                <div className={`font-code text-xs lg:text-sm font-medium ${current ? 'text-neo' : 'text-neutral-500'}`}>{dates}</div>
+            </div>
+        </div>
+    );
+}
+
 export default function WorkExperience() {
     return (
         <>
@@ -65,15 +82,8 @@ export default function WorkExperience() {
                     <div className="flex flex-col gap-6">
                         {/* SE II Block */}
                         <div className="flex flex-col lg:pt-0">
-                            <div className="font-light flex flex-col lg:flex-row text-xs lg:text-sm justify-between font-code">
-                                <div className="text-shadow-sm text-shadow-neutral-100/50">
-                                    Software Engineer II
-                                </div>
-                                <div className="text-neutral-500">
-                                    Spring 2024 - Present
-                                </div>
-                            </div>
-                            <div className="list-disc flex flex-col self-center mt-4 pl-3.5 gap-6 text-sm">
+                            <RoleRow title="Software Engineer II" dates="Spring 2024 - Present" current />
+                            <div className="list-disc marker:text-neo flex flex-col self-center mt-4 pl-3.5 gap-6 text-sm">
                                 <li>
                                     Drove projects end-to-end, from initial product discussions and technical decomposition to development, testing, and production release, consistently meeting quarterly goals.
                                     <br />
@@ -99,15 +109,8 @@ export default function WorkExperience() {
                         </div>
                         {/* SE I Block */}
                         <div className="flex flex-col">
-                            <div className="font-light flex flex-col lg:flex-row text-xs lg:text-sm justify-between font-code">
-                                <div className="text-shadow-md text-shadow-neutral-100/50">
-                                    Software Engineer I
-                                </div>
-                                <div className="text-neutral-500">
-                                    Fall 2022 - Spring 2024
-                                </div>
-                            </div>
-                            <div className="list-disc flex flex-col self-center mt-4 pl-4 gap-6 text-sm">
+                            <RoleRow title="Software Engineer I" dates="Fall 2022 - Spring 2024" />
+                            <div className="list-disc marker:text-neo flex flex-col self-center mt-4 pl-4 gap-6 text-sm">
                                 <li>
                                     Collaborated on the development and ownership of multiple Symfony-based PHP microservices running on self-managed Ubuntu VMs with Apache and NGINX web servers.
                                     <br />
@@ -130,7 +133,7 @@ export default function WorkExperience() {
                                     key={tool}
                                     className="mx-1 lg:mx-2"
                                 >
-                                    <div className="text-center justify-center items-center border-2 border-neo rounded-sm px-3 py-1">
+                                    <div className="clip-hex [--cut:10px] bg-neo-grey-secondary px-4.5 py-1.5 text-center text-neutral-200">
                                         {tool}
                                     </div>
                                 </div>
